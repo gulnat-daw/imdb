@@ -1,10 +1,7 @@
 package org.tpn81954.imdb.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
+import lombok.*;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -13,6 +10,9 @@ import java.util.Set;
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@ToString
+
 public class Movie {
 
     @Id
@@ -25,6 +25,7 @@ public class Movie {
     @Column(name = "year")
     private Integer year;
 
+    @Column(name = "rating")
     private Float rating;
 
     @Column(name = "poster_url", length = 500)
@@ -46,11 +47,10 @@ public class Movie {
     )
     private Set<Genre> genres = new HashSet<>();
 
-    // Deleting a movie deletes its cast and comments
-    @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "movie")
     private Set<Role> roles = new HashSet<>();
 
-    @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "movie")
     private Set<Comment> comments = new HashSet<>();
 
 }

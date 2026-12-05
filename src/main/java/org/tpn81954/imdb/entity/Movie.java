@@ -48,9 +48,11 @@ public class Movie {
     private Set<Genre> genres = new HashSet<>();
 
     @OneToMany(mappedBy = "movie")
+    @ToString.Exclude
     private Set<Role> roles = new HashSet<>();
 
     @OneToMany(mappedBy = "movie")
+    @ToString.Exclude
     private Set<Comment> comments = new HashSet<>();
 
 }

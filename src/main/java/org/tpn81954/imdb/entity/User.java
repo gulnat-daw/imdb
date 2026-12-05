@@ -41,8 +41,10 @@ public class User {
     private LocalDateTime createdAt;
 
     @OneToMany(mappedBy = "user")
+    @ToString.Exclude
     private Set<Comment> comments = new HashSet<>();
 
     @OneToMany(mappedBy = "user")
+    @ToString.Exclude
     private Set<MovieList> movieLists = new HashSet<>();
 }

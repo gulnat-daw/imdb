@@ -31,5 +31,6 @@ public class Actor {
     private Gender gender;
 
     @OneToMany(mappedBy = "actor")
+    @ToString.Exclude
     private Set<Role> roles = new HashSet<>();
 }

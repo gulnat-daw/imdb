@@ -22,4 +22,8 @@ public class Director {
 
     @Column(name = "last_name", length = 100)
     private String lastName;
+
+    @ManyToMany(mappedBy = "directors")
+    @ToString.Exclude
+    private Set<Movie> movies = new HashSet<>();
 }

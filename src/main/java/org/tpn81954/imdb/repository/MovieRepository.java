@@ -1,0 +1,30 @@
+package org.tpn81954.imdb.repository;
+
+import org.tpn81954.imdb.entity.Movie;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+import java.util.Optional;
+
+public interface MovieRepository extends JpaRepository<Movie, Integer> {
+
+    // Comprobación 1: el EntityGraph carga géneros y directores junto con la película
+    // (la consola no tiene transacción, así que no se pueden cargar después de forma LAZY)
+    @EntityGraph(attributePaths = {"genres", "directors"})
+    Optional<Movie> findWithGenresAndDirectorsById(Integer id);
+
+    // Comprobación 4- m.directors.firstName
+    List<Movie> findByDirectorsFirstNameAndDirectorsLastNameOrderByYear(String firstName, String lastName);
+
+    // Comprobación 5
+    List<Movie> findByGenresNameOrderByRatingDesc(String genreName);
+
+    // Comprobación 6- Top10 limita; dos criterios de orden, cada uno con su sentido
+    List<Movie> findTop10ByOrderByRatingDescNameAsc();
+
+    // Comprobación 7
+    List<Movie> findByRatingIsNullOrderByName();
+
+    // Comprobación 8: Containing = LIKE '%texto%', IgnoreCase = sin distinguir mayúsculas
+    List<Movie> findByNameContainingIgnoreCaseOrderByName(String text);
+}

@@ -213,8 +213,8 @@ public class ComprobacionConsola implements CommandLineRunner {
 
             lista.getMovies().remove(prueba);              // movie_lists_movies: la limpiamos nosotros
             roleRepository.deleteByMovieId(pruebaId);      // roles.movie_id: la limpiamos nosotros
-            commentRepository.deleteByMovieId(pruebaId);   // comments.movie_id: la limpiamos nosotros
             movieRepository.delete(prueba);                // movies_genres y movies_directors: las limpia Hibernate
+                                                            // comments: los borra la cascada de Movie.comments
         });
 
         System.out.println("Después del borrado:");

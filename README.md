@@ -1,25 +1,8 @@
 # imdb_dwes
 
-<!--
-  PLANTILLA DEL README · Proyecto imdb_dwes
-  Copia este fichero en la raíz de tu proyecto con el nombre README.md
-  y sustituye cada comentario como este por tu texto. Los comentarios
-  (lo que va entre <!- - y - ->) no se ven en la vista previa: bórralos
-  cuando completes cada apartado.
-
-  Elementos de Markdown que vas a necesitar (todos aparecen en esta plantilla):
-    # Título          ## Apartado          ### Subapartado
-    - elemento de una lista            1. paso numerado
-    **negrita**        *cursiva*         `código en línea`
-    Un bloque de código va entre dos líneas con tres acentos graves (```).
-
-  Para ver cómo queda, abre el fichero en IntelliJ y pulsa el botón de
-  vista previa (arriba a la derecha del editor).
--->
-
 Proyecto del módulo **Desarrollo Web en Entorno Servidor** (2.º DAW). Versión reducida de IMDb con Spring Boot, JPA y MariaDB.
 
-**Autor o autora:** Gulnat Pettit
+**Autora:** Gulnat Pettit
 
 **Entrega actual:** `entrega-ut2`
 
@@ -111,14 +94,27 @@ classDiagram
 
 ## Qué hace
 
-<!--
-  Qué hace tu proyecto en esta entrega. En cada entrega añades lo nuevo
-  debajo de lo anterior, con un subapartado por entrega. Por ejemplo:
--->
+Este proyecto conecta una aplicación Spring Boot con la base de datos `imdb_dwes` (MariaDB, en mi ordenador) usando JPA.
+
+En esta entrega he hecho el mapeo del modelo de clases a la base de datos:
+- Cada tabla tiene su entidad (`Actor`, `Comment`, `Director`, `Genre`, `Movie`, `MovieList`, `Role`, `RoleId` y `User`).
+- Las relaciones entre ellas (uno a muchos y muchos a muchos) están mapeadas con las anotaciones de JPA.
+- Los tipos de Java coinciden con las columnas de la base de datos.
+
+Para probar que el mapeo funciona hay una clase de consola (`ComprobacionConsola`) que ejecuta 10 comprobaciones seguidas al arrancar:
+- De la 1 a la 8 consultan datos: la ficha de una película, su reparto, la filmografía de un actor, películas por director o por género, las mejor
+  valoradas, las que no tienen nota y las que contienen una palabra en el título.
+- La 9 crea un usuario, un comentario y una lista de prueba.
+- La 10 crea una película de prueba con todo lo que la rodea y después la
+  borra, para ver qué se borra solo y qué hay que borrar a mano.
+
+Los datos se cargan en dos pasos: primero ejecuto a mano el script `imdb_dwes_entidades.sql` (actores, directores, géneros y películas) y después
+Spring ejecuta `imdb_dwes_relaciones.sql` al arrancar.
 
 ### Entrega 1 · UT2
 
-- Hay 8 entidades: `Actor`, `Comment`, `Director`, `Genre`, `Movie`, `MovieList`, `Role`, `RoleId` y `User`,
+- Hay 9 entidades: `Actor`, `Comment`, `Director`, `Genre`, `Movie`, `MovieList`, `Role`, `RoleId` y `User`.
+- Hay 2 enumerated: `Gender` y `UserRole`.
 - Según el diagrama de clases, se ha mapeado siguiente relaciones:
     `Movie-Genre`: bidireccional @ManyToMany, `Movie` is propietario de la tabla `movies_genres`, `Genre` usa mappedBy.
     `Movie-Director`: bidireccional @ManyToMany, `Movie` is propietario de la tabla `movies_directors`, `Director` usa mappedBy.
@@ -136,8 +132,6 @@ cada una, por ejemplo `== 3 · Filmografía de Kevin Bacon ==`. Así puedo compa
 - Comprobación 10: crea una película de prueba con un director, un género, un papel de Kevin Bacon y un comentario, y la añade a la lista. Muestra los números, borra la película
   y los vuelve a mostrar. Lo hago en dos transacciones: una para crear todo y otra para borrar. Así las entidades están gestionadas y puedo usar las colecciones que Hibernate carga más tarde (las perezosas).
   Los números los consulto fuera de las transacciones, para que salgan de la base de datos.
-<!-- Qué entidades y relaciones has mapeado -->
-<!-- Qué hace la clase de consola -->
 
 ## Cómo se prueba
 
@@ -161,12 +155,6 @@ puede ser nula.
 
 - El resultado de una ejecución completa está guardado en `salida-consola.txt`.
 
-<!--
-  Cómo se comprueba que funciona. En la entrega 1: cómo se ejecutan las
-  comprobaciones de la consola, qué filas deben tener las tablas
-  intermedias y dónde está salida-consola.txt.
--->
-
 ## Decisiones y limitaciones
 
 - `Role` con una clave compuesta: el diagrama muestra un identificador de tipo entero (Integer), pero la base de datos proporcionada tiene una clave primaria (actor_id, movie_id), por lo que has utilizado @EmbeddedId y @MapsId.
@@ -174,12 +162,7 @@ puede ser nula.
 - Enums: @Enumerated(EnumType.STRING) por `Gender` and `UserRole`.
 - Para ejecutar: la conección al base de datos imdb_dwes en phpMyAdmin, application.properties con ajustes del usuario (root), sin contraseña, puerto 3306.
   He puesto los ajustes de spring.jpa.show-sql=false y de spring.jpa.properties.hibernate.format_sql=false. La clase main es ImdbApplication que ejecuta el proyecto.
-<!--
-  Tus decisiones de diseño y lo que no funciona o has dejado sin hacer.
-  En la entrega 1, responde aquí a las seis preguntas del enunciado,
-  cada una en su subapartado. Entre tres y seis líneas por pregunta,
-  con referencias a tu código, por ejemplo `Movie.directors`.
--->
+
 ### 1. Lado propietario en cada relación muchos a muchos
 
 - Movie – Genre: el propietario es `Movie` (tiene `@JoinTable` `movies_genres`). `Genre`usa `mappedBy = "genres"`.
@@ -203,11 +186,10 @@ no necesita saber en qué listas está.
 desde `MovieListRepository`, sin cambiar el mapeo.
 
 ### 4. Cascadas
-No he puesto cascadas. Así cada cosa se guarda y se borra de forma explícita y sé qué hace el programa en cada momento. En especial, no hay cascada en `MovieList.movies`: borrar una
-lista nunca debe borrar las películas, que existen por su cuenta.
-
-En la comprobación 10 guardo primero la película y después el papel y el comentario, cada uno con su `save`. Al borrar, quito la película de la lista, borro los papeles y los comentarios
-con `deleteByMovieId` y después borro la película. Si hubiera cascadas, estas líneas no harían falta, pero el resultado sería el mismo.
+Usé cascada en `Movie.comments` porque un comentario no tiene sentido sin su película.
+cascade = CascadeType.ALL: al guardar, actualizar o eliminar una película, se aplica lo mismo a sus comentarios.
+Sin la cascada en `Movie.comments`, la consola tendría que borrar los comentarios a mano (`commentRepository.deleteByMovieId`) antes de `movieRepository.delete`. Si no
+lo hiciera, el `DELETE` de la película fallaría por la clave ajena `comments.movie_id`, porque quedarían filas de `comments` apuntando a una película que ya no existe.
 
 ### 5. Cómo evité LazyInitializationException
 - Comprobación 1: el repositorio usa `@EntityGraph`, que carga los géneros y los directores en la misma consulta que la película.

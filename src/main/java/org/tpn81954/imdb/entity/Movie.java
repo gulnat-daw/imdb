@@ -51,7 +51,7 @@ public class Movie {
     @ToString.Exclude
     private Set<Role> roles = new HashSet<>();
 
-    @OneToMany(mappedBy = "movie")
+    @OneToMany(mappedBy = "movie", cascade = CascadeType.ALL, orphanRemoval = true)
     @ToString.Exclude
     private Set<Comment> comments = new HashSet<>();
 

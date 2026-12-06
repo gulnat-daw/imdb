@@ -1,0 +1,121 @@
+== 1 · Ficha de la película 207992 ==
+Matrix, The, 1999, 8.5
+Géneros: Action, Sci-Fi, Thriller
+Directores: Andy Wachowski, Larry Wachowski
+
+== 2 · Reparto de la película 207992 ==
+Julian Arahanga (Apoc)
+David (I) Aston (Rhineheart)
+Jeremy Ball (Businessman)
+Tamara (I) Brown (Potential)
+Michael Butcher (Cop Who Captures Neo)
+Marcus Chong (Tank)
+Steve Dodd (Blind Man)
+Matt Doran (Mouse)
+Laurence Fishburne (Morpheus)
+Gloria Foster (Oracle)
+Paul (I) Goddard (Agent Brown)
+Denni Gordon (Priestess)
+Marc Gray (Choi)
+Nigel Harbach (Parking Cop)
+Fiona Johnson (Woman in Red)
+Harry (I) Lawrence (Old Man)
+Bernard Ledger (Big Cop)
+Belinda McClory (Switch)
+Carrie-Anne Moss (Trinity)
+Ada Nicodemou (Dujour)
+David (I) O'Connor (FedEx Man)
+Joe Pantoliano (Cypher)
+Anthony Ray Parker (Dozer)
+Janaya Pender (Potential)
+Luke Quinton (Security Guard)
+Keanu Reeves (Neo)
+Chris (III) Scott (Cop)
+Robert Simper (Cop)
+Robert (VII) Taylor (Agent Jones)
+Natalie Tjen (Potential)
+Hugo Weaving (Agent Smith)
+Adryn White (Potential)
+Elenor Witt (Potential)
+Rowan Witt (Spoon Boy)
+Lawrence Woodward (Guard)
+Bill (I) Young (Lieutenant)
+Total: 36 papeles
+
+== 3 · Filmografía de Kevin Bacon ==
+Animal House (1978, Chip Diller)
+Footloose (1984, Ren McCormack)
+Planes, Trains & Automobiles (1987, Taxi racer)
+JFK (1991, Willie O'Keefe)
+Few Good Men, A (1992, Capt. Jack Ross)
+Apollo 13 (1995, Jack Swigert)
+Stir of Echoes (1999, Tom Witzky)
+Hollow Man (2000, Sebastian Caine)
+Mystic River (2003, Sean Devine)
+Total: 9 películas
+
+== 4 · Películas de Quentin Tarantino ==
+Reservoir Dogs (1992), nota 8.3
+Pulp Fiction (1994), nota 8.7
+Kill Bill: Vol. 1 (2003), nota 8.4
+Kill Bill: Vol. 2 (2004), nota 8.2
+Total: 4
+
+== 5 · Películas del género Sci-Fi, de mayor a menor nota ==
+Star Wars (1977), nota 8.8
+Matrix, The (1999), nota 8.5
+Aliens (1986), nota 8.2
+Pi (1998), nota 7.5
+Vanilla Sky (2001), nota 6.9
+Hollow Man (2000), nota 5.3
+Total: 6
+
+== 6 · Las 10 películas con mejor nota ==
+Godfather, The (1972), nota 9.0
+Shawshank Redemption, The (1994), nota 9.0
+Star Wars (1977), nota 8.8
+Memento (2000), nota 8.7
+Pulp Fiction (1994), nota 8.7
+Fight Club (1999), nota 8.5
+Matrix, The (1999), nota 8.5
+Kill Bill: Vol. 1 (2003), nota 8.4
+Braveheart (1995), nota 8.3
+Garden State (2004), nota 8.3
+Total: 10
+
+== 7 · Películas sin nota ==
+Batman Begins (2005)
+Pirates of the Caribbean (2003)
+Total: 2
+
+== 8 · Películas cuyo título contiene «the» ==
+Godfather, The (1972), nota 9.0
+Little Mermaid, The (1989), nota 7.3
+Matrix, The (1999), nota 8.5
+O Brother, Where Art Thou? (2000), nota 7.8
+Pirates of the Caribbean (2003)
+Shawshank Redemption, The (1994), nota 9.0
+Total: 6
+
+== 9 · Datos de prueba: usuario, comentario y lista ==
+Creado el usuario prueba
+Creado el comentario
+Creada la lista «Ciencia ficción»
+La lista «Ciencia ficción» tiene 6 películas
+La película 207992 tiene 1 comentario(s)
+
+== 10 · Crear y borrar una película de prueba ==
+Antes del borrado:
+  Películas de Kevin Bacon: 10
+  Películas de la lista: 7
+  Existe la película de prueba: true
+  Papeles de la película de prueba: 1
+  Comentarios de la película de prueba: 1
+Después del borrado:
+  Películas de Kevin Bacon: 9
+  Películas de la lista: 6
+  Existe la película de prueba: false
+  Papeles de la película de prueba: 0
+  Comentarios de la película de prueba: 0
+
+Process finished with exit code 0

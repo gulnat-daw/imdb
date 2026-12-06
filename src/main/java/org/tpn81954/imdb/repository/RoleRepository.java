@@ -3,10 +3,11 @@ package org.tpn81954.imdb.repository;
 import org.tpn81954.imdb.entity.Role;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.tpn81954.imdb.entity.RoleId;
 
 import java.util.List;
 
-public interface RoleRepository extends JpaRepository<Role, Integer> {
+public interface RoleRepository extends JpaRepository<Role, RoleId> {
 
     // Comprobación 2-r.actor.lastName
     @EntityGraph(attributePaths = {"actor", "movie"})

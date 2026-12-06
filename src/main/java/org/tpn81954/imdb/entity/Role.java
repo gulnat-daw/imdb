@@ -1,9 +1,7 @@
 package org.tpn81954.imdb.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Table(name = "roles",
@@ -11,19 +9,23 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@ToString
+
 public class Role {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    @EmbeddedId
+    private RoleId id;   // do NOT initialize it: Hibernate fills it from actor and movie
 
     @Column(name = "role", nullable = false)   // empty is allowed, null is not
     private String characterName;
 
+    @MapsId("actorId")
     @ManyToOne(optional = false)
     @JoinColumn(name = "actor_id")
     private Actor actor;
 
+    @MapsId("movieId")
     @ManyToOne(optional = false)
     @JoinColumn(name = "movie_id")
     private Movie movie;

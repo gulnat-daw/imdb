@@ -14,12 +14,19 @@
     <button type="submit">Buscar</button>
 </form>
 
-<!-- Si el actor no está, enseña el mensaje-->
-<div th:if="${texto != null and !texto.isBlank()}">
-    <p th:text="|Has buscado «${texto}»|">Has buscado «Lewis Athenby»</p>
+<!-- TODO1 de 3.2 de practica 4.1-->
+<div th:if="${actores != null}">
+    <p th:text="|Actores que contienen «${texto}»: ${#lists.size(actores)}|">
+        Actores que contienen «lewis»: 3
+    </p>
 
-    <p th:if="${actor != null}" th:text="|Actor encontrado: ${actor.firstName} ${actor.lastName}|"></p>
-    <p th:if="${actor == null}">No hay ningún actor con ese nombre y apellido.</p>
+    <p th:if="${actores.isEmpty()}">No hay ningún actor con ese texto.</p>
+
+    <ul th:unless="${actores.isEmpty()}">
+        <li th:each="a : ${actores}" th:text="${a.nombre}">Lewis Athenby</li>
+    </ul>
 </div>
+
+<p><a href="/">Volver a la portada</a></p>
 </body>
 </html>

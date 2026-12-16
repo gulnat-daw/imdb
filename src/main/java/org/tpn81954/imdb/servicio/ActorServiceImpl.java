@@ -31,8 +31,8 @@ public class ActorServiceImpl implements ActorService {
     @Transactional(readOnly = true)
     public List<ActorResumen> buscarPorNombre(String texto) {
         List<ActorResumen> resultado = new ArrayList<>();
-        for (Actor actor : actorRepository.findByNombreContainingIgnoreCaseOrderByNombre(texto)) {
-            resultado.add(new ActorResumen(actor.getId(), actor.getNombre()));
+        for (Actor actor : actorRepository.buscarPorNombre(texto.trim())) {
+            resultado.add(new ActorResumen(actor.getId(), nombreCompleto(actor)));
         }
         return resultado;
     }
@@ -45,10 +45,17 @@ public class ActorServiceImpl implements ActorService {
             throw new NoEncontradoException("No existe el actor " + id);
         }
         List<MovieResumen> movies = new ArrayList<>();
-        for (Movie album : movieRepository.findByArtistaIdOrderByTitulo(id)) {
-            movies.add(new MovieResumen(movie.getId(), movie.getTitulo()));
+        for (Movie album : movieRepository.findByActorIdOrderByName(id)) {
+            movies.add(new MovieResumen(movie.getId(), movie.getName()));
         }
         return new ActorDetalle(actor.get().getId(), actor.get().getNombre(), movies);
+    }
+
+    // first_name y last_name admiten NULL en la BD: evita "Tom null"
+    private String nombreCompleto(Actor actor) {
+        String first = actor.getFirstName() == null ? "" : actor.getFirstName();
+        String last = actor.getLastName() == null ? "" : actor.getLastName();
+        return (first + " " + last).trim();
     }
 
 }

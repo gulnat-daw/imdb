@@ -1,5 +1,7 @@
 package org.tpn81954.imdb.repository;
 
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.tpn81954.imdb.entity.Movie;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -27,4 +29,13 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
 
     // Comprobación 8: Containing = LIKE '%texto%', IgnoreCase = sin distinguir mayúsculas
     List<Movie> findByNameContainingIgnoreCaseOrderByName(String text);
+
+    //fr
+    @Query("""
+    SELECT m FROM Role r JOIN r.movie m
+    WHERE r.actor.id = :actorId
+    ORDER BY m.name
+    """)
+    List<Movie> findByActorIdOrderByTitle(@Param("actorId") Integer actorId);
+
 }

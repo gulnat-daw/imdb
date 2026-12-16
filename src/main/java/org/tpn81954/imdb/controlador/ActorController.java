@@ -6,6 +6,7 @@ import org.tpn81954.imdb.entity.Actor;
 import org.tpn81954.imdb.repository.MovieRepository;
 import org.tpn81954.imdb.repository.ActorRepository;
 import org.springframework.stereotype.Controller;
+import org.tpn81954.imdb.servicio.ActorService;
 
 import java.util.Optional;
 
@@ -13,13 +14,19 @@ import java.util.Optional;
 @RequestMapping("/actors")
 public class ActorController {
 
+    private final ActorService actorService;
+
+    public ActorController(ActorService actorService) {
+        this.actorService = actorService;
+    }
+    /*Old de pr
     private final ActorRepository actorRepository;
     private final MovieRepository movieRepository;
 
     public ActorController(ActorRepository actorRepository, MovieRepository movieRepository) {
         this.actorRepository = actorRepository;
         this.movieRepository = movieRepository;
-    }
+    }*/
 
     // GET /actor/{id}   Versión provisional: el controlador habla directamente con los repositorios
     @GetMapping("/{id}")
@@ -35,6 +42,26 @@ public class ActorController {
 
      */
 
+    // PASO3. GET /artistas/buscar?texto=...   → templates/artistas/buscar.html
+    @GetMapping("/actors/buscar")
+    public String buscarActores(@RequestParam(defaultValue = "") String texto, Model model) {
+        // El texto vuelve a la vista para que el formulario lo muestre otra vez
+        model.addAttribute("texto", texto);
+        // Solo se busca si han escrito algo: si no, la vista no recibe "actores"
+        if (!texto.isBlank()) {
+            model.addAttribute("actores", actorService.buscarPorNombre(texto));
+        }
+        return "actors/buscar";
+    }
+
+    @GetMapping("/actors/{id}")
+    public String detalleActor(@PathVariable Integer id, Model model) {
+        model.addAttribute("actor", actorService.buscarPorId(id));
+        return "actors/detalle";
+    }
+
+
+    /*Alternative
     @GetMapping("/actors/buscar")
     public String buscarActores(@RequestParam(name = "texto", required = false) String texto, Model model) {
         // 1. Send 'texto' back so th:value="${texto}" keeps the input filled
@@ -50,6 +77,7 @@ public class ActorController {
         }
         return "actors/buscar";
     }
+     */
 
 
     public String ficha(@PathVariable Integer id, Model model) {

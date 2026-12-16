@@ -6,15 +6,35 @@
         Lewis Athenby · IMDB
     </title>
 </head>
+
+<!--Alternative
 <body>
 <div th:if="${actor != null}">
     <h1 th:text="|${actor.firstName} ${actor.lastName}|">Lewis Athenby</h1>
     <p>Películas: <span th:text="${#lists.size(actor.movies)}">2</span></p>
 </div>
 
-<!-- Si el actor no está, enseña el mensaje-->
+-- Si el actor no está, enseña el mensaje--
 <p th:unless="${actor != null}">Actor no encontrado.</p>
 
 <p><a th:href="@{/}">Volver a la portada</a></p>
 </body>
+</html>
+-->
+<body>
+//PASO3
+<h1 th:text="|${actor.firstName} ${actor.lastName}|">Lewis Athenby</h1>
+
+<p th:if="${actor.movies.isEmpty()}">Este actor no tiene peliculas.</p>
+
+<th:block th:unless="${actor.movies.isEmpty()}">
+    <p th:text="|${actor.movies.size()} movies:|">2 movies:</p>
+    <ul>
+        <li th:each="movie : ${actor.movie}" th:text="${movie.name}">Let There Be Rock</li>
+    </ul>
+</th:block>
+
+<p><a href="/">Volver a la portada</a></p>
+</body>
+
 </html>

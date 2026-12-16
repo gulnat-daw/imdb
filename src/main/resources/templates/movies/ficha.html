@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="|${movie.titulo} · IMDB|">Aliens · IMDB</title>
+</head>
+<body>
+<h1 th:text="${movie.titulo}">Aliens</h1>
+<p>De <span th:text="${movie.actor.nombre}">Lewis Authenby</span></p>
+<p th:text="|${movie.genre.size()} genres|">2 genres</p>
+<p><a href="/">Volver a la portada</a></p>
+</body>
+</html>

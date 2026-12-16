@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${actor != null} ? |${actor.firstName} ${actor.lastName} · IMDB| : 'Actor no encontrado · IMDB'">
+        Lewis Athenby · IMDB
+    </title>
+</head>
+<body>
+<div th:if="${actor != null}">
+    <h1 th:text="|${actor.firstName} ${actor.lastName}|">Lewis Athenby</h1>
+    <p>Películas: <span th:text="${#lists.size(actor.movies)}">2</span></p>
+</div>
+
+<!-- Si el actor no está, enseña el mensaje-->
+<p th:unless="${actor != null}">Actor no encontrado.</p>
+
+<p><a th:href="@{/}">Volver a la portada</a></p>
+</body>
+</html>

@@ -1,40 +1,26 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
+<head th:replace="~{fragmentos :: cabeza(${actor.nombre})}">
+    <!--/*@thymesVar id="actor" type="org.tpn81954.imdb.dto.ActorDetalle"*/-->
     <meta charset="UTF-8">
-    <title th:text="${actor != null} ? |${actor.firstName} ${actor.lastName} · IMDB| : 'Actor no encontrado · IMDB'">
-        Lewis Athenby · IMDB
-    </title>
+    <title>Lewis Abernathy · IMDB</title>
 </head>
-
-<!--Alternative
 <body>
-<div th:if="${actor != null}">
-    <h1 th:text="|${actor.firstName} ${actor.lastName}|">Lewis Athenby</h1>
-    <p>Películas: <span th:text="${#lists.size(actor.movies)}">2</span></p>
-</div>
+<header th:replace="~{fragmentos :: cabecera}">Menú</header>
+<main>
+    <h1 th:text="${actor.nombre}">Lewis Abernathy</h1>
 
--- Si el actor no está, enseña el mensaje--
-<p th:unless="${actor != null}">Actor no encontrado.</p>
+    <p th:if="${actor.movies.isEmpty()}">Este actor no tiene películas.</p>
 
-<p><a th:href="@{/}">Volver a la portada</a></p>
+    <th:block th:unless="${actor.movies.isEmpty()}">
+        <p th:text="|${actor.movies.size()} películas:|">2 películas:</p>
+        <ul>
+            <li th:each="movie : ${actor.movies}">
+                <a th:href="@{/movies/{id}(id=${movie.id})}" th:text="${movie.titulo}">Titanic</a>
+            </li>
+        </ul>
+    </th:block>
+</main>
+<footer th:replace="~{fragmentos :: pie}">Pie</footer>
 </body>
-</html>
--->
-<body>
-//PASO3
-<h1 th:text="|${actor.firstName} ${actor.lastName}|">Lewis Athenby</h1>
-
-<p th:if="${actor.movies.isEmpty()}">Este actor no tiene peliculas.</p>
-
-<th:block th:unless="${actor.movies.isEmpty()}">
-    <p th:text="|${actor.movies.size()} movies:|">2 movies:</p>
-    <ul>
-        <li th:each="movie : ${actor.movie}" th:text="${movie.name}">Let There Be Rock</li>
-    </ul>
-</th:block>
-
-<p><a href="/">Volver a la portada</a></p>
-</body>
-
 </html>

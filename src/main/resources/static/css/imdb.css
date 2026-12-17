@@ -1,0 +1,42 @@
+/* Hoja de estilos de IMDB (UT4). Está en static/: Spring Boot la sirve tal cual en imdb.css */
+:root {
+    --fondo: #f7f7f8;
+    --texto: #1f2328;
+    --suave: #57606a;
+    --acento: #0b5cad;
+    --borde: #d0d7de;
+    --destacado: #fff4d6;
+    --ok: #1a7f37;
+    --error: #b42318;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto);
+    background: var(--fondo);
+    line-height: 1.5;
+}
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+a { color: var(--acento); }
+.cabecera {
+    display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center;
+    padding: .75rem 1rem; background: var(--acento);
+}
+.cabecera a { color: #fff; text-decoration: none; }
+.cabecera .marca { font-weight: 700; font-size: 1.2rem; }
+.cabecera nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.pie { text-align: center; color: var(--suave); font-size: .85rem; padding: 1rem; }
+.nota { color: var(--suave); }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid var(--borde); padding: .4rem .6rem; text-align: left; }
+th { background: #eef1f4; }
+tr.destacado { background: var(--destacado); }
+.buscador { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+input, select, button { font: inherit; padding: .35rem .5rem; }
+button { cursor: pointer; }
+/* En pantallas estrechas (móvil), el menú y la tabla ocupan todo el ancho */
+@media (max-width: 600px) {
+    .cabecera { flex-direction: column; align-items: flex-start; }
+    th, td { padding: .3rem; font-size: .9rem; }
+}

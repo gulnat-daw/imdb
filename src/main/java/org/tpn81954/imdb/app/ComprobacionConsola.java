@@ -147,7 +147,7 @@ public class ComprobacionConsola implements CommandLineRunner {
             System.out.println("Creado el comentario");
         }
 
-        if (movieListRepository.findByUserIdAndName(usuario.getId(), LISTA).isEmpty()) {
+        if (movieListRepository.findByOwnerIdAndName(usuario.getId(), LISTA).isEmpty()) {
             MovieList lista = new MovieList();
             lista.setName(LISTA);
             lista.setDescription("Películas de ciencia ficción");
@@ -263,7 +263,7 @@ public class ComprobacionConsola implements CommandLineRunner {
     }
 
     private MovieList buscarLista(Long usuarioId, String nombre) {
-        Optional<MovieList> lista = movieListRepository.findByUserIdAndName(usuarioId, nombre);
+        Optional<MovieList> lista = movieListRepository.findByOwnerIdAndName(usuarioId, nombre);
         if (lista.isEmpty()) {
             throw new IllegalArgumentException("No existe la lista " + nombre);
         }

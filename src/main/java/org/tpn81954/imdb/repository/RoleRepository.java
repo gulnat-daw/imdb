@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface RoleRepository extends JpaRepository<Role, Role> {
+public interface RoleRepository extends JpaRepository<Role, Integer> {
 
     // Comprobación 2-r.actor.lastName
     @EntityGraph(attributePaths = {"actor", "movie"})

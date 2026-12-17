@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar películas · IMDB</title>
+</head>
+<body>
+<h1>Buscar películas</h1>
+
+<form action="/movies/buscar" method="get">
+    <label for="texto">Título</label>
+    <input id="texto" name="texto" th:value="${texto}" placeholder="Aliens">
+    <button type="submit">Buscar</button>
+</form>
+
+<!-- Solo aparece si el controlador ha buscado ("movies" está en el modelo) -->
+<div th:if="${movies != null}">
+    <p>Películas que contienen «<span th:text="${texto}">ali</span>»:
+        <span th:text="${movies.size()}">2</span></p>
+
+    <p th:if="${movies.isEmpty()}">No hay ninguna película con ese texto.</p>
+
+    <ul th:unless="${movies.isEmpty()}">
+        <li th:each="m : ${movies}">
+            <a th:href="@{/movies/{id}(id=${m.id})}" th:text="${m.titulo}">Aliens</a>
+        </li>
+    </ul>
+</div>
+
+<p><a href="/">Volver a la portada</a></p>
+</body>
+</html>

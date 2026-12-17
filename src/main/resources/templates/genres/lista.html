@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Géneros · IMDB</title>
+    <style>
+        .destacado { font-weight: bold; }
+    </style>
+</head>
+
+<body>
+<h1>Géneros</h1>
+<table>
+    <thead>
+    <tr><th>#</th><th>Género</th><th>Películas</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="genero, estado : ${generos}"
+        th:classappend="${genero.numeroMovies >= 100} ? 'destacado'">
+        <td th:text="${estado.count}">1</td>
+        <td th:text="${genero.nombre}">Action</td>
+        <td th:text="${genero.numeroMovies}">12</td>
+    </tr>
+    </tbody>
+</table>
+<p><a href="/">Volver a la portada</a></p>
+</body>
+</html>

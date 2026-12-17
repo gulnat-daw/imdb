@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Actor · IMDB</title>
+</head>
+<body>
+<h1 th:text="${actor.nombre}">Kevin Bacon</h1>
+
+<p th:if="${actor.movies.isEmpty()}">Este actor no tiene películas.</p>
+
+<table th:unless="${actor.movies.isEmpty()}">
+    <thead>
+    <tr><th>#</th><th>Película</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="m, estado : ${actor.movies}">
+        <td th:text="${estado.count}">1</td>
+        <td><a th:href="@{/movies/{id}(id=${m.id})}" th:text="${m.titulo}">Footloose</a></td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a href="/actors/buscar">Volver a buscar</a></p>
+</body>
+</html>

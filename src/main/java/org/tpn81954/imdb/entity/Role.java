@@ -5,9 +5,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.io.Serializable;
-import java.util.Objects;
-
 /**
  * Papel de un actor en una película: clase asociación entre Actor y Movie
  * con un atributo propio (el nombre del personaje).
@@ -29,35 +26,6 @@ import java.util.Objects;
 @Setter
 @NoArgsConstructor
 
-public class Role implements Serializable {
-
-    @Id
-    @ManyToOne
-    @JoinColumn(name = "actor_id")
-    private Actor actor;
-
-    @Id
-    @ManyToOne
-    @JoinColumn(name = "movie_id")
-    private Movie movie;
-
-    @Column(name = "role")
-    private String characterName;
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Role that)) return false;
-        return Objects.equals(actor.getId(), that.actor.getId())
-                && Objects.equals(movie.getId(), that.movie.getId());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(actor.getId(), movie.getId());
-    }
-
-/*
 public class Role {
 
     @Id
@@ -74,5 +42,5 @@ public class Role {
 
     // En los datos hay papeles sin nombre (cadena vacía), pero nunca null.
     @Column(name = "role", length = 100, nullable = false)
-    private String characterName;*/
+    private String characterName;
 }

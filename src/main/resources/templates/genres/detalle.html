@@ -1,0 +1,19 @@
+<body>
+<h1 th:text="${genero.nombre}">Action</h1>
+
+<p th:if="${genero.movies.isEmpty()}">Este género no tiene películas.</p>
+
+<table th:unless="${genero.movies.isEmpty()}">
+    <thead>
+    <tr><th>#</th><th>Película</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="m, estado : ${genero.movies}">
+        <td th:text="${estado.count}">1</td>
+        <td><a th:href="@{/movies/{id}(id=${m.id})}" th:text="${m.titulo}">Matrix</a></td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a href="/genres">Volver a los géneros</a></p>
+</body>

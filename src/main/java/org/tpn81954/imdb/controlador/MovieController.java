@@ -1,26 +1,35 @@
 package org.tpn81954.imdb.controlador;
 
 import org.springframework.ui.Model;
-import org.tpn81954.imdb.repository.GenreRepository;
-import org.tpn81954.imdb.repository.MovieRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.tpn81954.imdb.servicio.MovieService;
 
 @Controller
-@RequestMapping("/actors")
+@RequestMapping("/movies")
 public class MovieController {
 
-    private final GenreRepository genreRepository;
-    private final MovieRepository movieRepository;
+    private final MovieService movieService;
 
-    public MovieController(MovieRepository movieRepository, GenreRepository genreRepository) {
-        this.movieRepository = movieRepository;
-        this.genreRepository = genreRepository;
+    public MovieController(MovieService movieService) {
+        this.movieService = movieService;
     }
 
-    // GET /artistas/{id}   Versión provisional: el controlador habla directamente con los repositorios
+
+    // GET /movies/buscar?texto=...   → templates/movies/buscar.html
+    @GetMapping("/buscar")
+    public String buscar(@RequestParam(defaultValue = "") String texto, Model model) {
+        model.addAttribute("texto", texto);
+        if (!texto.isBlank()) {
+            model.addAttribute("movies", movieService.buscarPorNombre(texto));
+        }
+        return "movies/buscar";
+    }
+
+    // GET /movies/{id}   Versión provisional: el controlador habla directamente con los repositorios
     @GetMapping("/{id}")
 
     public String ficha(@PathVariable Integer id, Model model) {

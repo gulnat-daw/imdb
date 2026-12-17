@@ -4,10 +4,21 @@
     <meta charset="UTF-8">
     <title th:text="|${movie.titulo} · IMDB|">Aliens · IMDB</title>
 </head>
+
 <body>
 <h1 th:text="${movie.titulo}">Aliens</h1>
 <p>De <span th:text="${movie.actor.nombre}">Lewis Authenby</span></p>
-<p th:text="|${movie.genre.size()} genres|">2 genres</p>
+<table>
+    <thead>
+    <tr><th>#</th><th>Género</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="genre, estado : ${movie.genres}">
+        <td th:text="${estado.count}">1</td>
+        <td th:text="${genre.nombre}">Action</td>
+    </tr>
+    </tbody>
+</table>
 <p><a href="/">Volver a la portada</a></p>
 </body>
 </html>

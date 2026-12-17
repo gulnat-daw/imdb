@@ -28,9 +28,6 @@ public class ActorController {
         this.movieRepository = movieRepository;
     }*/
 
-    // GET /actor/{id}   Versión provisional: el controlador habla directamente con los repositorios
-    @GetMapping("/{id}")
-
     /* Busca del solo de apellido
     // GET /actors/buscar?texto=...   → templates/actors/buscar.html - solo busca de 1 parametro - apellido
     @GetMapping("/buscar")
@@ -39,11 +36,10 @@ public class ActorController {
         model.addAttribute("texto", texto);
         return "actors/buscar";
     }
-
      */
 
     // PASO3. GET /artistas/buscar?texto=...   → templates/artistas/buscar.html
-    @GetMapping("/actors/buscar")
+    @GetMapping("/buscar")
     public String buscarActores(@RequestParam(defaultValue = "") String texto, Model model) {
         // El texto vuelve a la vista para que el formulario lo muestre otra vez
         model.addAttribute("texto", texto);
@@ -54,7 +50,7 @@ public class ActorController {
         return "actors/buscar";
     }
 
-    @GetMapping("/actors/{id}")
+    @GetMapping("/{id}")
     public String detalleActor(@PathVariable Integer id, Model model) {
         model.addAttribute("actor", actorService.buscarPorId(id));
         return "actors/detalle";
@@ -79,14 +75,14 @@ public class ActorController {
     }
      */
 
+        /*
+            public String ficha(@PathVariable Integer id, Model model) {
 
-    public String ficha(@PathVariable Integer id, Model model) {
-
-        model.addAttribute("actor", actorService.findById(id));
-        return ("actors/ficha");
+                model.addAttribute("actor", actorService.findById(id));
+                return ("actors/ficha");
 
 
-    }
+            }*/
 }
 /* i had it in the class
 @Controller

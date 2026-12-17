@@ -5,7 +5,7 @@ import org.tpn81954.imdb.entity.Comment;
 
 public interface CommentRepository extends JpaRepository<Comment, Long> {
 
-    boolean existsByUserIdAndMovieId(Long userId, Integer movieId);
+    boolean existsByAuthorIdAndMovieId(Long userId, Integer movieId);
 
     long countByMovieId(Integer movieId);
 

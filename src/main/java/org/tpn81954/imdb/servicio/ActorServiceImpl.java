@@ -45,10 +45,10 @@ public class ActorServiceImpl implements ActorService {
             throw new NoEncontradoException("No existe el actor " + id);
         }
         List<MovieResumen> movies = new ArrayList<>();
-        for (Movie album : movieRepository.findByActorIdOrderByName(id)) {
+        for (Movie movie : movieRepository.findByActorIdOrderByName(id)) {
             movies.add(new MovieResumen(movie.getId(), movie.getName()));
         }
-        return new ActorDetalle(actor.get().getId(), actor.get().getNombre(), movies);
+        return new ActorDetalle(actor.get().getId(), nombreCompleto(actor.get()), movies);
     }
 
     // first_name y last_name admiten NULL en la BD: evita "Tom null"

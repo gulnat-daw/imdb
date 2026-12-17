@@ -1,7 +1,7 @@
 package org.tpn81954.imdb.app;
 
 import org.tpn81954.imdb.entity.*;
-import org.tpn81954.imdb.enumerated.UserRole;
+import org.tpn81954.imdb.entity.UserRole;
 import org.tpn81954.imdb.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
@@ -136,10 +136,10 @@ public class ComprobacionConsola implements CommandLineRunner {
             usuario = existente.get();
         }
 
-        if (!commentRepository.existsByUserIdAndMovieId(usuario.getId(), MATRIX)) {
+        if (!commentRepository.existsByAuthorIdAndMovieId(usuario.getId(), MATRIX)) {
             Comment comentario = new Comment();
             comentario.setText("Comentario de prueba");
-            comentario.setUser(usuario);
+            comentario.setAuthor(usuario);
             comentario.setMovie(buscarPelicula(MATRIX));
             comentario.setCreatedAt(LocalDateTime.now());
             comentario.setUpdatedAt(LocalDateTime.now());
@@ -152,7 +152,7 @@ public class ComprobacionConsola implements CommandLineRunner {
             lista.setName(LISTA);
             lista.setDescription("Películas de ciencia ficción");
             lista.setCreatedAt(LocalDateTime.now());
-            lista.setUser(usuario);
+            lista.setOwner(usuario);
             // las mismas películas de la comprobación 5
             lista.getMovies().addAll(movieRepository.findByGenresNameOrderByRatingDesc("Sci-Fi"));
             movieListRepository.save(lista);
@@ -194,7 +194,7 @@ public class ComprobacionConsola implements CommandLineRunner {
 
             Comment comentario = new Comment();
             comentario.setText("Comentario sobre la película de prueba");
-            comentario.setUser(usuario);
+            comentario.setAuthor(usuario);
             comentario.setMovie(prueba);
             comentario.setCreatedAt(LocalDateTime.now());
             comentario.setUpdatedAt(LocalDateTime.now());

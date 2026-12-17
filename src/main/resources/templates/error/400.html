@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Petición incorrecta')}">
+    <meta charset="UTF-8">
+    <title>Petición incorrecta · Chinook</title>
+</head>
+<body>
+<header th:replace="~{fragmentos :: cabecera}">Menú</header>
+<main>
+    <h1>Petición incorrecta</h1>
+    <p th:text="${mensaje} ?: 'La petición no tiene el formato que espera la aplicación.'">Mensaje</p>
+    <p><a th:href="@{/}">Volver a la portada</a></p>
+</main>
+<footer th:replace="~{fragmentos :: pie}">Pie</footer>
+</body>
+</html>

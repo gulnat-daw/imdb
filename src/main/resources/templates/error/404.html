@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('No encontrado')}">
+    <meta charset="UTF-8">
+    <title>No encontrado · Chinook</title>
+</head>
+<body>
+<header th:replace="~{fragmentos :: cabecera}">Menú</header>
+<main>
+    <h1>No encontrado</h1>
+    <!--/* Dos caminos llegan aquí:
+           1) ManejadorErrores (NoEncontradoException): trae "mensaje".
+           2) Una ruta que no existe: la muestra Spring Boot y trae "path" (la dirección pedida).
+           ?: (operador Elvis): si lo de la izquierda es null, usa lo de la derecha. */-->
+    <p th:text="${mensaje} ?: 'La dirección que has escrito no existe en Chinook.'">Mensaje</p>
+    <p th:if="${path != null}" class="nota">Dirección pedida: <code th:text="${path}">/xyz</code></p>
+    <p><a th:href="@{/}">Volver a la portada</a></p>
+</main>
+<footer th:replace="~{fragmentos :: pie}">Pie</footer>
+</body>
+</html>

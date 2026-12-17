@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Error')}">
+    <meta charset="UTF-8">
+    <title>Error · Chinook</title>
+</head>
+<body>
+<header th:replace="~{fragmentos :: cabecera}">Menú</header>
+<main>
+    <h1>Algo ha fallado</h1>
+    <!--/* No se muestra el detalle del error: daría pistas a un atacante. El detalle está en la consola. */-->
+    <p>Se ha producido un error en el servidor. Inténtalo de nuevo más tarde.</p>
+    <p><a th:href="@{/}">Volver a la portada</a></p>
+</main>
+<footer th:replace="~{fragmentos :: pie}">Pie</footer>
+</body>
+</html>

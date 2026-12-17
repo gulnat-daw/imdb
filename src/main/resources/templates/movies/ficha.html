@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragmentos :: cabeza(${movie.titulo})}">
+    <!--/*@thymesVar id="movie" type="org.tpn81954.imdb.dto.MovieDetalle"*/-->
     <meta charset="UTF-8">
     <title>Aliens · IMDB</title>
 </head>
@@ -22,10 +23,6 @@
         </tr>
         </tbody>
     </table>
-
-    <!-- Si MovieDetalle tiene un campo actor/director (ej. movie actor con su id y nombre), sería así:
-    <p>De <a th:href="@{/actors/{id}(id=${movie.actor.id})}" th:text="${movie.actor.nombre}">Lewis Abernathy</a></p>
-    -->
 </main>
 <footer th:replace="~{fragmentos :: pie}">Pie</footer>
 </body>

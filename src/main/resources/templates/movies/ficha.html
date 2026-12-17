@@ -1,23 +1,32 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
+<head th:replace="~{fragmentos :: cabeza(${movie.titulo})}">
     <meta charset="UTF-8">
-    <title th:text="${movie.titulo + ' - IMDB'}">Aliens · IMDB</title>
+    <title>Aliens · IMDB</title>
 </head>
-
 <body>
-<h1 th:text="${movie.titulo}">Aliens</h1>
-<table>
-    <thead>
-    <tr><th>#</th><th>Género</th></tr>
-    </thead>
-    <tbody>
-    <tr th:each="genre, estado : ${movie.genres}">
-        <td th:text="${estado.count}">1</td>
-        <td th:text="${genre.nombre}">Action</td>
-    </tr>
-    </tbody>
-</table>
-<p><a href="/">Volver a la portada</a></p>
+<header th:replace="~{fragmentos :: cabecera}">Menú</header>
+<main>
+    <h1 th:text="${movie.titulo}">Aliens</h1>
+
+    <table>
+        <thead>
+        <tr><th>#</th><th>Género</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="genre, estado : ${movie.genres}">
+            <td th:text="${estado.count}">1</td>
+            <td>
+                <a th:href="@{/genres/{id}(id=${genre.id})}" th:text="${genre.nombre}">Action</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Si MovieDetalle tiene un campo actor/director (ej. movie actor con su id y nombre), sería así:
+    <p>De <a th:href="@{/actors/{id}(id=${movie.actor.id})}" th:text="${movie.actor.nombre}">Lewis Abernathy</a></p>
+    -->
+</main>
+<footer th:replace="~{fragmentos :: pie}">Pie</footer>
 </body>
 </html>

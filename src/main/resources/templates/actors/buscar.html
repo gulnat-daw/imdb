@@ -3,30 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <title>Buscar actores · IMDB</title>
+    <link rel="stylesheet" th:href="@{/css/imdb.css}">
 </head>
 <body>
 <h1>Buscar actores</h1>
-
-<--Busca de ambos nombre y apellido-->
-<form action="/actors/buscar" method="get">
+<!-- Busca por nombre y apellido -->
+<form class="buscador" th:action="@{/actors/buscar}" method="get">
     <label for="texto">Nombre</label>
-    <input id="texto" name="texto" th:value="${texto}" placeholder="Lewis Athenby">
+    <input id="texto" name="texto" th:value="${texto}" placeholder="Lewis Abernathy">
     <button type="submit">Buscar</button>
 </form>
-
-<!-- TODO1 de 3.2 de practica 4.1-->
 <div th:if="${actores != null}">
-    <p th:text="|Actores que contienen «${texto}»: ${#lists.size(actores)}|">
-        Actores que contienen «lewis»: 3
+    <p th:text="'Actores que contienen &laquo;' + ${texto} + '&raquo;: ' + ${#lists.size(actores)}">
+        Actores que contienen «Lewis»: 3
     </p>
-
     <p th:if="${actores.isEmpty()}">No hay ningún actor con ese texto.</p>
-
     <ul th:unless="${actores.isEmpty()}">
-        <li th:each="a : ${actores}" th:text="${a.nombre}">Lewis Athenby</li>
+        <li th:each="a : ${actores}">
+            <a th:href="@{/actors/{id}(id=${a.id})}" th:text="${a.nombre}">Lewis Abernathy</a>
+        </li>
     </ul>
 </div>
 
-<p><a href="/">Volver a la portada</a></p>
+<p><a th:href="@{/}">Volver a la portada</a></p>
 </body>
 </html>

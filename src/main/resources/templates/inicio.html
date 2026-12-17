@@ -7,11 +7,11 @@
 </head>
 <body>
 <h1>IMDB</h1>
-<p>Bienvenida al websitio de peliculas.</p>
+<p>Bienvenida al website de películas.</p>
 <ul>
-    <li><a href="/genres">Ver los géneros</a></li>
-    <!--<li><a href="/actors/buscar?texto=metal">Artistas que contienen «metal»</a></li>-->
-    <li><a href="/actors/933">Ficha de Lewis Abernathy</a></li>
+    <li><a th:href="@{/genres}">Ver los géneros</a></li>
+    <li><a th:href="@{/actors/buscar(texto='Lewis')}">Actores que contienen «Lewis»</a></li>
+    <li><a th:href="@{/actors/{id}(id=933)}">Ficha de Lewis Abernathy</a></li>
 </ul>
 <p>Visitas a la portada desde que arrancó el servidor: <span th:text="${visitas}">0</span></p>
 </body>

@@ -46,7 +46,7 @@ public class GenreServiceImpl implements GenreService {
         }
         List<MovieResumen> movies = new ArrayList<>();
         for (Movie movie : movieRepository.findByGenreIdOrderByName(id)) {
-            movies.add(new MovieResumen(movie.getId(), movie.getName()));
+            movies.add(new MovieResumen(movie.getId(), movie.getName(), movie.getRating()));
         }
         return new GenreDetalle(genre.get().getId(), genre.get().getName(), movies);
     }

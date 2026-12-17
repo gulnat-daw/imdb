@@ -29,13 +29,18 @@ public class MovieController {
         return "movies/buscar";
     }
 
-    // GET /movies/{id}   Versión provisional: el controlador habla directamente con los repositorios
     @GetMapping("/{id}")
 
     public String ficha(@PathVariable Integer id, Model model) {
 
         model.addAttribute("movie", movieService.findById(id));
-        return ("movies/ficha");
+        return "movies/ficha";
     }
 
+    // GET /movies/ranking   → templates/movies/ranking.html
+    @GetMapping("/ranking")
+    public String ranking(Model model) {
+        model.addAttribute("peliculas", movieService.ranking());
+        return "movies/ranking";
+    }
 }

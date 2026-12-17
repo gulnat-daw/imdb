@@ -27,7 +27,7 @@ public class MovieServiceImpl implements MovieService {
     public List<MovieResumen> buscarPorNombre(String texto) {
         List<MovieResumen> resultado = new ArrayList<>();
         for (Movie movie : movieRepository.findByNameContainingIgnoreCaseOrderByName(texto.trim())) {
-            resultado.add(new MovieResumen(movie.getId(), movie.getName()));
+            resultado.add(new MovieResumen(movie.getId(), movie.getName(),movie.getRating()));
         }
         return resultado;
     }
@@ -45,4 +45,18 @@ public class MovieServiceImpl implements MovieService {
         }
         return new MovieDetalle(movie.get().getId(), movie.get().getName(), genres);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<MovieResumen> ranking() {
+        return movieRepository.findTop10ByRatingIsNotNullOrderByRatingDescNameAsc()
+                .stream()
+                .map(this::toResumen)
+                .toList();
+    }
+
+    private MovieResumen toResumen(Movie movie) {
+        return new MovieResumen(movie.getId(), movie.getName(), movie.getRating());
+    }
+
 }

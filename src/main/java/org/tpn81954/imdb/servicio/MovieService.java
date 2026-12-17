@@ -11,4 +11,6 @@ public interface MovieService {
 
     MovieDetalle findById(Integer id);
 
+    List<MovieResumen> ranking();
+
 }

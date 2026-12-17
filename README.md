@@ -220,3 +220,12 @@ Un `Long` aguanta muchísimos más registros que un `Integer`. No da problema me
 
 La he usado para entender las relaciones en `Role` y enumerated, @ToString.Exclude, @EntityGraph,cómo funciona una transacción, escribir el código de `ComprobaciónConsola`.
 
+### Entrega 2 · UT3-4
+
+- Hay 8 entidades: `Actor`, `Comment`, `Director`, `Genre`, `Movie`, `MovieList`, `Role` y `User`.
+- Hay 2 enumerated: `Gender` y `UserRole`.
+- La clase de consola deja de ejecutarse. Quíté @Component. La consola ya no se evalúa: desde ahora se comprueba en el navegador.
+- Usé e importé  imdb_dwes_pruebas.sql porque base de datos no tiene usuarios, comentarios ni listas, y la ficha de una película o la página de una lista no se
+  pueden comprobar vacías.
+- La lógica de cada página está en un servicio, igual que en la Entrega 1.
+

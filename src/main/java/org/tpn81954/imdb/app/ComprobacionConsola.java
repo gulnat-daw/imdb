@@ -5,14 +5,14 @@ import org.tpn81954.imdb.entity.UserRole;
 import org.tpn81954.imdb.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
+//import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-@Component // en la entrega 2 se quita
+//@Component // en la entrega 2 se quita
 @RequiredArgsConstructor // genera el constructor con los atributos "final"
 public class ComprobacionConsola implements CommandLineRunner {
 
@@ -103,7 +103,7 @@ public class ComprobacionConsola implements CommandLineRunner {
 
     private void comprobacion6() {
         titulo(6, "Las 10 películas con mejor nota");
-        mostrarPeliculas(movieRepository.findTop10ByOrderByRatingDescNameAsc());
+        mostrarPeliculas(movieRepository.findTop10ByRatingIsNotNullOrderByRatingDescNameAsc());
     }
 
     private void comprobacion7() {

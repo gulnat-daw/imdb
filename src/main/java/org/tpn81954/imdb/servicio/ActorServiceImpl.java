@@ -46,7 +46,7 @@ public class ActorServiceImpl implements ActorService {
         }
         List<MovieResumen> movies = new ArrayList<>();
         for (Movie movie : movieRepository.findByActorIdOrderByName(id)) {
-            movies.add(new MovieResumen(movie.getId(), movie.getName()));
+            movies.add(new MovieResumen(movie.getId(), movie.getName(), movie.getRating()));
         }
         return new ActorDetalle(actor.get().getId(), nombreCompleto(actor.get()), movies);
     }

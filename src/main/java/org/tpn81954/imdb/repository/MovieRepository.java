@@ -22,7 +22,7 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
     List<Movie> findByGenresNameOrderByRatingDesc(String genreName);
 
     // Comprobación 6- Top10 limita; dos criterios de orden, cada uno con su sentido
-    List<Movie> findTop10ByOrderByRatingDescNameAsc();
+    List<Movie> findTop10ByRatingIsNotNullOrderByRatingDescNameAsc();
 
     // Comprobación 7
     List<Movie> findByRatingIsNullOrderByName();

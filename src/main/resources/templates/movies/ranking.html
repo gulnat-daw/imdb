@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Ranking')}">
+    <!--/*@thymesVar id="películas" type="java.util.List<org.tpn81954.imdb.dto.MovieResumen>"*/-->
+    <meta charset="UTF-8">
+    <title>Ranking · IMDB</title>
+</head>
+<body>
+<header th:replace="~{fragmentos :: cabecera}">Menú</header>
+<main>
+    <h1>Ranking de películas</h1>
+
+    <p th:if="${#lists.isEmpty(movies)}">No hay películas con nota.</p>
+
+    <table th:unless="${#lists.isEmpty(movies)}">
+        <thead>
+        <tr><th>#</th><th>Película</th><th>Nota</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="pelicula, estado : ${movies}">
+            <td th:text="${estado.count}">1</td>
+            <td>
+                <a th:href="@{/movies/{id}(id=${pelicula.id})}" th:text="${pelicula.titulo}">Aliens</a>
+            </td>
+            <td th:text="${#numbers.formatDecimal(pelicula.rating, 1, 1)}">9.2</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragmentos :: pie}">Pie</footer>
+</body>
+</html>

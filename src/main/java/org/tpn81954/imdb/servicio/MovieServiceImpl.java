@@ -2,12 +2,20 @@ package org.tpn81954.imdb.servicio;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.tpn81954.imdb.dto.CommentResumen;
 import org.tpn81954.imdb.dto.GenreResumen;
 import org.tpn81954.imdb.dto.MovieDetalle;
 import org.tpn81954.imdb.dto.MovieResumen;
+import org.tpn81954.imdb.dto.RoleResumen;
+import org.tpn81954.imdb.entity.Actor;
+import org.tpn81954.imdb.entity.Comment;
 import org.tpn81954.imdb.entity.Genre;
 import org.tpn81954.imdb.entity.Movie;
+import org.tpn81954.imdb.entity.Role;
+import org.tpn81954.imdb.entity.User;
+import org.tpn81954.imdb.repository.CommentRepository;
 import org.tpn81954.imdb.repository.MovieRepository;
+import org.tpn81954.imdb.repository.RoleRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,10 +24,18 @@ import java.util.Optional;
 @Service
 public class MovieServiceImpl implements MovieService {
 
-    private final MovieRepository movieRepository;
+    private static final String USUARIO_BAJA = "Usuario dado de baja";
 
-    public MovieServiceImpl(MovieRepository movieRepository) {
+    private final MovieRepository movieRepository;
+    private final RoleRepository roleRepository;
+    private final CommentRepository commentRepository;
+
+    public MovieServiceImpl(MovieRepository movieRepository,
+                            RoleRepository roleRepository,
+                            CommentRepository commentRepository) {
         this.movieRepository = movieRepository;
+        this.roleRepository = roleRepository;
+        this.commentRepository = commentRepository;
     }
 
     @Override
@@ -27,7 +43,7 @@ public class MovieServiceImpl implements MovieService {
     public List<MovieResumen> buscarPorNombre(String texto) {
         List<MovieResumen> resultado = new ArrayList<>();
         for (Movie movie : movieRepository.findByNameContainingIgnoreCaseOrderByName(texto.trim())) {
-            resultado.add(new MovieResumen(movie.getId(), movie.getName(),movie.getRating()));
+            resultado.add(new MovieResumen(movie.getId(), movie.getName(), movie.getRating()));
         }
         return resultado;
     }
@@ -39,11 +55,30 @@ public class MovieServiceImpl implements MovieService {
         if (movie.isEmpty()) {
             throw new NoEncontradoException("No existe la película " + id);
         }
+
         List<GenreResumen> genres = new ArrayList<>();
         for (Genre genre : movie.get().getGenres()) {
             genres.add(new GenreResumen(genre.getId(), genre.getName()));
         }
-        return new MovieDetalle(movie.get().getId(), movie.get().getName(), genres);
+
+        List<RoleResumen> reparto = new ArrayList<>();
+        for (Role role : roleRepository.findByMovieIdOrderByActorLastNameAscActorFirstNameAsc(id)) {
+            Actor actor = role.getActor();
+            reparto.add(new RoleResumen(actor.getId(),
+                    actor.getFirstName() + " " + actor.getLastName(),
+                    role.getCharacterName()));
+        }
+
+        List<CommentResumen> comentarios = new ArrayList<>();
+        for (Comment comment : commentRepository.findByMovieIdOrderByCreatedAtDesc(id)) {
+            User author = comment.getAuthor();
+            String autor = author.isActive() ? author.getUsername() : USUARIO_BAJA;
+            comentarios.add(new CommentResumen(comment.getId(), autor, comment.getText(),
+                    comment.getCreatedAt(), comment.getUpdatedAt() != null));
+        }
+
+        return new MovieDetalle(movie.get().getId(), movie.get().getName(),
+                genres, reparto, comentarios);
     }
 
     @Override

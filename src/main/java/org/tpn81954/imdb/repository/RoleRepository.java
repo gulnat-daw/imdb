@@ -10,7 +10,10 @@ public interface RoleRepository extends JpaRepository<Role, Integer> {
 
     // Comprobación 2-r.actor.lastName
     @EntityGraph(attributePaths = {"actor", "movie"})
-    List<Role> findByMovieIdOrderByActorLastName(Integer movieId);
+    List<Role> findByMovieIdOrderByActorLastNameAscActorFirstNameAsc(Integer movieId);
+
+    @EntityGraph(attributePaths = "movie")
+    List<Role> findByActorIdOrderByMovieYearAscMovieNameAsc(Integer actorId);
 
     // Comprobación 3-la filmografía empieza en Role: r.actor.firstName, r.movie.year
     @EntityGraph(attributePaths = {"actor", "movie"})

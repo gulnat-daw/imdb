@@ -73,7 +73,7 @@ public class ComprobacionConsola implements CommandLineRunner {
 
     private void comprobacion2() {
         titulo(2, "Reparto de la película " + MATRIX);
-        List<Role> reparto = roleRepository.findByMovieIdOrderByActorLastName(MATRIX);
+        List<Role> reparto = roleRepository.findByMovieIdOrderByActorLastNameAscActorFirstNameAsc(MATRIX);
         for (Role papel : reparto) {
             System.out.println(papel.getActor().getFirstName() + " " + papel.getActor().getLastName()
                     + " (" + papel.getCharacterName() + ")");

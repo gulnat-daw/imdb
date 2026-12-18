@@ -10,6 +10,7 @@
 <main>
     <h1 th:text="${movie.titulo}">Aliens</h1>
 
+    <h2>Géneros</h2>
     <table>
         <thead>
         <tr><th>#</th><th>Género</th></tr>
@@ -23,6 +24,33 @@
         </tr>
         </tbody>
     </table>
+
+    <h2>Reparto</h2>
+    <p th:if="${#lists.isEmpty(movie.reparto)}">No hay reparto registrado.</p>
+    <table th:unless="${#lists.isEmpty(movie.reparto)}">
+        <thead>
+        <tr><th>#</th><th>Actor</th><th>Personaje</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="papel, estado : ${movie.reparto}">
+            <td th:text="${estado.count}">1</td>
+            <td th:text="${papel.actor}">Sigourney Weaver</td>
+            <td th:text="${papel.personaje}">Ripley</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Comentarios</h2>
+    <p th:if="${#lists.isEmpty(movie.comentarios)}">Todavía no hay comentarios.</p>
+    <article th:each="comentario : ${movie.comentarios}">
+        <p>
+            <strong th:text="${comentario.autor}">usuario</strong>
+            ·
+            <span th:text="${#temporals.format(comentario.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</span>
+            <em th:if="${comentario.editado}">(editado)</em>
+        </p>
+        <p th:text="${comentario.texto}">Texto del comentario</p>
+    </article>
 </main>
 <footer th:replace="~{fragmentos :: pie}">Pie</footer>
 </body>

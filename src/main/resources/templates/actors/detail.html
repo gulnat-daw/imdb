@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza(${actor.nombre})}">
+    <!--/*@thymesVar id="actor" type="org.tpn81954.imdb.dto.ActorDetalle"*/-->
+    <!--/*@thymesVar id="filmografia" type="org.tpn81954.imdb.dto.ActorFilmografia"*/-->
+    <meta charset="UTF-8">
+    <title>Actor · IMDB</title>
+</head>
+<body>
+<header th:replace="~{fragmentos :: cabecera}">Menú</header>
+<main>
+    <h1 th:text="${actor.nombre}">Kevin Bacon</h1>
+
+    <h2>Filmografía</h2>
+    <p th:if="${#lists.isEmpty(filmografia.papeles)}">Este actor no tiene películas.</p>
+
+    <table th:unless="${#lists.isEmpty(filmografia.papeles)}">
+        <thead>
+        <tr><th>Año</th><th>Película</th><th>Personaje</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="papel : ${filmografia.papeles}">
+            <td th:text="${papel.anyo}">1984</td>
+            <td>
+                <a th:href="@{/movies/{id}(id=${papel.movieId})}" th:text="${papel.pelicula}">Footloose</a>
+            </td>
+            <td th:text="${papel.personaje}">Ren McCormack</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragmentos :: pie}">Pie</footer>
+</body>
+</html>

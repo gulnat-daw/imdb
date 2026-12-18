@@ -1,14 +1,14 @@
 package org.tpn81954.imdb.servicio;
 
-import org.tpn81954.imdb.dto.ActorResumen;
-import org.tpn81954.imdb.dto.ActorDetalle;
-import org.tpn81954.imdb.dto.MovieResumen;
+import org.tpn81954.imdb.dto.*;
 import org.tpn81954.imdb.entity.Actor;
 import org.tpn81954.imdb.entity.Movie;
+import org.tpn81954.imdb.entity.Role;
 import org.tpn81954.imdb.repository.ActorRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.tpn81954.imdb.repository.MovieRepository;
+import org.tpn81954.imdb.repository.RoleRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,10 +21,14 @@ public class ActorServiceImpl implements ActorService {
 
     private final ActorRepository actorRepository;
     private final MovieRepository movieRepository;
+    private final RoleRepository roleRepository;
 
-    public ActorServiceImpl(ActorRepository actorRepository, MovieRepository movieRepository) {
+    public ActorServiceImpl(ActorRepository actorRepository,
+                            MovieRepository movieRepository,
+                            RoleRepository roleRepository) {
         this.actorRepository = actorRepository;
         this.movieRepository = movieRepository;
+        this.roleRepository = roleRepository;
     }
 
     @Override
@@ -56,6 +60,25 @@ public class ActorServiceImpl implements ActorService {
         String first = actor.getFirstName() == null ? "" : actor.getFirstName();
         String last = actor.getLastName() == null ? "" : actor.getLastName();
         return (first + " " + last).trim();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ActorFilmografia filmografia(Integer id) {
+        Optional<Actor> actor = actorRepository.findById(id);
+        if (actor.isEmpty()) {
+            throw new NoEncontradoException("No existe el actor " + id);
+        }
+
+        List<PapelResumen> papeles = new ArrayList<>();
+        for (Role role : roleRepository.findByActorIdOrderByMovieYearAscMovieNameAsc(id)) {
+            Movie movie = role.getMovie();
+            papeles.add(new PapelResumen(movie.getId(), movie.getName(),
+                    movie.getYear(), role.getCharacterName()));
+        }
+
+        String nombre = actor.get().getFirstName() + " " + actor.get().getLastName();
+        return new ActorFilmografia(actor.get().getId(), nombre, papeles);
     }
 
 }

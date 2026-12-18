@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza(${movie.titulo})}">
+    <!--/*@thymesVar id="movie" type="org.tpn81954.imdb.dto.MovieDetalle"*/-->
+    <meta charset="UTF-8">
+    <title>Aliens · IMDB</title>
+</head>
+<body>
+<header th:replace="~{fragmentos :: cabecera}">Menú</header>
+<main>
+    <h1 th:text="${movie.titulo}">Aliens</h1>
+
+    <p>
+        <span th:text="${movie.anyo}">1986</span>
+        ·
+        <span th:if="${movie.rating != null}">
+            Nota: <span th:text="${#numbers.formatDecimal(movie.rating, 1, 1)}">8.4</span>
+        </span>
+        <span th:unless="${movie.rating != null}">Sin nota</span>
+    </p>
+
+    <h2>Géneros</h2>
+    <ul>
+        <li th:each="genre : ${movie.genres}">
+            <a th:href="@{/genres/{id}(id=${genre.id})}" th:text="${genre.nombre}">Action</a>
+        </li>
+    </ul>
+
+    <h2>Directores</h2>
+    <ul>
+        <li th:each="d : ${movie.directors}">
+            <a th:href="@{/directors/{id}(id=${d.id})}" th:text="${d.nombre}">Ridley Scott</a>
+        </li>
+    </ul>
+
+    <h2>Reparto</h2>
+    <p th:if="${#lists.isEmpty(movie.reparto)}">No hay reparto registrado.</p>
+    <table th:unless="${#lists.isEmpty(movie.reparto)}">
+        <thead>
+        <tr><th>#</th><th>Actor</th><th>Papel</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="papel, estado : ${movie.reparto}">
+            <td th:text="${estado.count}">1</td>
+            <td>
+                <a th:href="@{/actors/{id}(id=${papel.actorId})}" th:text="${papel.actor}">Sigourney Weaver</a>
+            </td>
+            <td th:text="${papel.personaje}">Ripley</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Comentarios</h2>
+    <p th:if="${#lists.isEmpty(movie.comentarios)}">Todavía no hay comentarios.</p>
+    <article th:each="comentario : ${movie.comentarios}">
+        <p>
+            <strong th:text="${comentario.autor}">usuario</strong>
+            ·
+            <span th:text="${#temporals.format(comentario.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</span>
+            <em th:if="${comentario.editado}">(editado)</em>
+        </p>
+        <p th:text="${comentario.texto}">Texto del comentario</p>
+    </article>
+</main>
+<footer th:replace="~{fragmentos :: pie}">Pie</footer>
+</body>
+</html>

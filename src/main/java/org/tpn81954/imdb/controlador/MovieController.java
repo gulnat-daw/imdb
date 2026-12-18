@@ -34,7 +34,7 @@ public class MovieController {
     public String ficha(@PathVariable Integer id, Model model) {
 
         model.addAttribute("movie", movieService.findById(id));
-        return "movies/ficha";
+        return "movies/detail";
     }
 
     // GET /movies/ranking   → templates/movies/ranking.html

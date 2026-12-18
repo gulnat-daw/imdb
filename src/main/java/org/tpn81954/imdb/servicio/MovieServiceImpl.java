@@ -3,12 +3,7 @@ package org.tpn81954.imdb.servicio;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.tpn81954.imdb.dto.*;
-import org.tpn81954.imdb.entity.Actor;
-import org.tpn81954.imdb.entity.Comment;
-import org.tpn81954.imdb.entity.Genre;
-import org.tpn81954.imdb.entity.Movie;
-import org.tpn81954.imdb.entity.Role;
-import org.tpn81954.imdb.entity.User;
+import org.tpn81954.imdb.entity.*;
 import org.tpn81954.imdb.repository.CommentRepository;
 import org.tpn81954.imdb.repository.MovieRepository;
 import org.tpn81954.imdb.repository.RoleRepository;
@@ -57,6 +52,12 @@ public class MovieServiceImpl implements MovieService {
             genres.add(new GenreResumen(genre.getId(), genre.getName()));
         }
 
+        List<DirectorResumen> directors = new ArrayList<>();
+        for (Director director : movie.get().getDirectors()) {
+            directors.add(new DirectorResumen(director.getId(),
+                    director.getFirstName() + " " + director.getLastName()));
+        }
+
         List<RoleResumen> reparto = new ArrayList<>();
         for (Role role : roleRepository.findByMovieIdOrderByActorLastNameAscActorFirstNameAsc(id)) {
             Actor actor = role.getActor();
@@ -74,7 +75,8 @@ public class MovieServiceImpl implements MovieService {
         }
 
         return new MovieDetalle(movie.get().getId(), movie.get().getName(),
-                genres, reparto, comentarios);
+                movie.get().getYear(), movie.get().getRating(),
+                genres, directors, reparto, comentarios);
     }
 
     @Override

@@ -88,7 +88,7 @@ classDiagram
 2. Desde Entrega 1: Se usa lo mismo proyecto de Intelij, sino con modelo diferente.  
 3. No hay cambios en application.properties: el apartado de spring.jpa.show-sql=false
     y de spring.jpa.properties.hibernate.format_sql=false, el usuario (root), sin contraseña, //localhost:3306/imdb_dwes.
-4. La clase de consola deja de ejecutarse. Quíté @Component. La consola ya no se evalúa: desde ahora se comprueba en el navegador.
+4. La clase de consola deja de ejecutarse. Lo eliminé.
 5. Usé e importé  imdb_dwes_pruebas.sql porque base de datos no tiene usuarios, comentarios ni listas, y la ficha de una película o la página de una lista no se
   pueden comprobar vacías.
 6. Para arrancar comprueba que MariaDB está en marcha, abra  /org.tpn81954.imdb/ImdbApplication y executalo con un triangulo verde. 

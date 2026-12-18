@@ -82,14 +82,11 @@ public class MovieServiceImpl implements MovieService {
     @Override
     @Transactional(readOnly = true)
     public List<MovieResumen> ranking() {
-        return movieRepository.findTop10ByRatingIsNotNullOrderByRatingDescNameAsc()
-                .stream()
-                .map(this::toResumen)
-                .toList();
-    }
-
-    private MovieResumen toResumen(Movie movie) {
-        return new MovieResumen(movie.getId(), movie.getName(), movie.getRating());
+        List<MovieResumen> resultado = new ArrayList<>();
+        for (Movie movie : movieRepository.findTop10ByRatingIsNotNullOrderByRatingDescNameAsc()) {
+            resultado.add(new MovieResumen(movie.getId(), movie.getName(), movie.getRating()));
+        }
+        return resultado;
     }
 
     @Override

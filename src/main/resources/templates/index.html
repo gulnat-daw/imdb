@@ -9,6 +9,25 @@
 <main>
     <h1>IMDB</h1>
     <p>Bienvenida al website de películas.</p>
+
+    <h2>Las 10 mejores películas</h2>
+    <p th:if="${#lists.isEmpty(movies)}">No hay películas con nota.</p>
+
+    <section class="portada" th:unless="${#lists.isEmpty(movies)}">
+        <article th:each="movie : ${movies}">
+            <a th:href="@{/movies/{id}(id=${movie.id})}">
+                <img th:if="${movie.cartel != null}"
+                     th:src="${movie.cartel}"
+                     th:alt="'Cartel de ' + ${movie.titulo}">
+                <h3 th:text="${movie.titulo}">Aliens</h3>
+            </a>
+            <p>
+                <span th:text="${movie.anyo}">1986</span>
+                · Nota: <span th:text="${#numbers.formatDecimal(movie.rating, 1, 1)}">8.4</span>
+            </p>
+        </article>
+    </section>
+
     <ul>
         <li><a th:href="@{/genres}">Ver los géneros</a></li>
         <li><a th:href="@{/actors/buscar(texto='Lewis')}">Actores que contienen «Lewis»</a></li>

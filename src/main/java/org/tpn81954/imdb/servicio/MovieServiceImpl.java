@@ -2,11 +2,7 @@ package org.tpn81954.imdb.servicio;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.tpn81954.imdb.dto.CommentResumen;
-import org.tpn81954.imdb.dto.GenreResumen;
-import org.tpn81954.imdb.dto.MovieDetalle;
-import org.tpn81954.imdb.dto.MovieResumen;
-import org.tpn81954.imdb.dto.RoleResumen;
+import org.tpn81954.imdb.dto.*;
 import org.tpn81954.imdb.entity.Actor;
 import org.tpn81954.imdb.entity.Comment;
 import org.tpn81954.imdb.entity.Genre;
@@ -94,4 +90,14 @@ public class MovieServiceImpl implements MovieService {
         return new MovieResumen(movie.getId(), movie.getName(), movie.getRating());
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<MoviePortada> portada() {
+        List<MoviePortada> resultado = new ArrayList<>();
+        for (Movie movie : movieRepository.findTop10ByRatingIsNotNullOrderByRatingDescNameAsc()) {
+            resultado.add(new MoviePortada(movie.getId(), movie.getName(), movie.getYear(),
+                    movie.getRating(), movie.getPosterUrl()));
+        }
+        return resultado;
+    }
 }

@@ -46,4 +46,8 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
         ORDER BY m.name
         """)
     List<Movie> findByGenreIdOrderByName(@Param("genreId") Integer genreId);
+
+    @Query("select m from MovieList l join l.movies m where l.id = :id order by m.name")
+    List<Movie> findByListId(@Param("id") Long id);
+
 }

@@ -29,8 +29,7 @@ public class ActorController {
 
     @GetMapping("/{id}")
     public String detalleActor(@PathVariable Integer id, Model model) {
-        model.addAttribute("actor", actorService.buscarPorId(id));
-        model.addAttribute("filmografia", actorService.filmografia(id));
+        model.addAttribute("actor", actorService.filmografia(id));
         return "actors/detail";
     }
 

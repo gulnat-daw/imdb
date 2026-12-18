@@ -1,6 +1,5 @@
 package org.tpn81954.imdb.servicio;
 
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.tpn81954.imdb.dto.GenreDetalle;
@@ -57,15 +56,5 @@ public class GenreServiceImpl implements GenreService {
         return genreRepository.listarConNumeroMovies();
     }
 
-    /*desde entrega 1 error
-    @Override
-    @Transactional(readOnly = true)
-    public List<GenreLista> listar() {
-        List<GenreLista> resultado = new ArrayList<>();
-        for (Genre genre : genreRepository.findAll(Sort.by("name"))) {
-            resultado.add(new GenreLista(genre.getId(), genre.getName()));
-        }
-        return resultado;
-    }*/
 
 }

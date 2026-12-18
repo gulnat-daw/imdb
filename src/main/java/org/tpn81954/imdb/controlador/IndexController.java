@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.tpn81954.imdb.servicio.MovieService;
 
 @Controller
-public class InicioController {
+public class IndexController {
 
     private final MovieService movieService;
 
@@ -14,7 +14,7 @@ public class InicioController {
     // así que este contador lo comparten todas las personas que visitan la portada.
     private int visitas = 0;
 
-    public InicioController(MovieService movieService) {
+    public IndexController(MovieService movieService) {
         this.movieService = movieService;
     }
 

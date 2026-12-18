@@ -4,7 +4,7 @@ Proyecto del módulo **Desarrollo Web en Entorno Servidor** (2.º DAW). Versión
 
 **Autora:** Gulnat Pettit
 
-**Entrega actual:** `entrega-ut2`
+**Entrega actual:** `entrega-ut3`
 
 ## Modelo de clases
 
@@ -85,147 +85,105 @@ classDiagram
 ## Cómo arrancar
 
 1. Requisitos: Java 21, MariaDB e IntelliJ IDEA.
-2. Ejecuta `imdb_dwes_entidades.sql` en phpMyAdmin. Crea una base de datos nueva con
-    nombre imdb_dwes e Import el fichero `imdb_dwes_entidades.sql`. 
-3. Hay que cambiar en application.properties el apartado de spring.jpa.show-sql=false
-    y de spring.jpa.properties.hibernate.format_sql=false, y he puesto el usuario (root), sin contraseña, //localhost:3306/imdb_dwes.
-4. Para arrancar abra  /org.tpn81954.imdb/ImdbApplication y executalo con un triangulo verde.
-     Debe ver en la consola los resultados de 10 comprobaciones.
+2. Desde Entrega 1: Se usa lo mismo proyecto de Intelij, sino con modelo diferente.  
+3. No hay cambios en application.properties: el apartado de spring.jpa.show-sql=false
+    y de spring.jpa.properties.hibernate.format_sql=false, el usuario (root), sin contraseña, //localhost:3306/imdb_dwes.
+4. La clase de consola deja de ejecutarse. Quíté @Component. La consola ya no se evalúa: desde ahora se comprueba en el navegador.
+5. Usé e importé  imdb_dwes_pruebas.sql porque base de datos no tiene usuarios, comentarios ni listas, y la ficha de una película o la página de una lista no se
+  pueden comprobar vacías.
+6. Para arrancar comprueba que MariaDB está en marcha, abra  /org.tpn81954.imdb/ImdbApplication y executalo con un triangulo verde. 
+7. Espera a ver Tomcat started on port 8080 y Started ImdbApplication. Debe poner http: /localhost:8080/ en el browser para obtener las vistas.
 
 ## Qué hace
-
-Este proyecto conecta una aplicación Spring Boot con la base de datos `imdb_dwes` (MariaDB, en mi ordenador) usando JPA.
-
-En esta entrega he hecho el mapeo del modelo de clases a la base de datos:
-- Cada tabla tiene su entidad (`Actor`, `Comment`, `Director`, `Genre`, `Movie`, `MovieList`, `Role`, `RoleId` y `User`).
-- Las relaciones entre ellas (uno a muchos y muchos a muchos) están mapeadas con las anotaciones de JPA.
-- Los tipos de Java coinciden con las columnas de la base de datos.
-
-Para probar que el mapeo funciona hay una clase de consola (`ComprobacionConsola`) que ejecuta 10 comprobaciones seguidas al arrancar:
-- De la 1 a la 8 consultan datos: la ficha de una película, su reparto, la filmografía de un actor, películas por director o por género, las mejor
-  valoradas, las que no tienen nota y las que contienen una palabra en el título.
-- La 9 crea un usuario, un comentario y una lista de prueba.
-- La 10 crea una película de prueba con todo lo que la rodea y después la
-  borra, para ver qué se borra solo y qué hay que borrar a mano.
-
-Los datos se cargan en dos pasos: primero ejecuto a mano el script `imdb_dwes_entidades.sql` (actores, directores, géneros y películas) y después
-Spring ejecuta `imdb_dwes_relaciones.sql` al arrancar.
-
-### Entrega 1 · UT2
-
-- Hay 9 entidades: `Actor`, `Comment`, `Director`, `Genre`, `Movie`, `MovieList`, `Role`, `RoleId` y `User`.
+- Hay 8 entidades: `Actor`, `Comment`, `Director`, `Genre`, `Movie`, `MovieList`, `Role` y `User`.
 - Hay 2 enumerated: `Gender` y `UserRole`.
-- Según el diagrama de clases, se ha mapeado siguiente relaciones:
-    `Movie-Genre`: bidireccional @ManyToMany, `Movie` is propietario de la tabla `movies_genres`, `Genre` usa mappedBy.
-    `Movie-Director`: bidireccional @ManyToMany, `Movie` is propietario de la tabla `movies_directors`, `Director` usa mappedBy.
-    `MovieList- Movie`: unidireccional @ManyToMany, porque diagram tiene una flecha. 
-    `Actor-Role, Movie-Role`: bidireccional @OneToMany / @ManyToOne. `Role` tiene clave forranea.
-    `User-Comment, Movie-Comment, User-MovieList`: bidireccional @OneToMany /@ManyToOne
-- La clase `ComprobacionConsola` está en el paquete `org.tpn81954.imdb.app`. Se ejecuta sola cada vez que arranco la aplicación, porque lleva `@Component` e implementa `CommandLineRunner`. No tiene menú. Lanza las diez comprobaciones una detrás de otra y escribe un título antes de
-cada una, por ejemplo `== 3 · Filmografía de Kevin Bacon ==`. Así puedo comparar lo que sale con el resultado esperado.
-- Las consultas las hacen los repositorios, con métodos cuyo nombre indica lo que buscan. Solo uso una `@Query`, para contar las películas de una lista. No filtro listas en Java, solo ordeno los nombres para mostrarlos.
+- La lógica de cada página está en un servicio, igual que en la Entrega 1.
+  Este proyecto convierte el modelo de datos de IMDB (películas, actores, directores, géneros, comentarios y listas), que ya estaba mapeado con JPA sobre MariaDB, en una aplicación web consultable desde el navegador.
+  Para ello usa Spring Boot con Thymeleaf y sigue una arquitectura por capas: repositorios, servicios, controladores y plantillas.
 
-- Comprobaciones 1 a 8: solo leen datos. Muestran una película con sus géneros y directores, su reparto, las películas de un actor, de un director y de un género, las diez
-  mejores, las que no tienen nota y las que tienen «the» en el título.
-- Comprobación 9: crea el usuario `prueba`, un comentario suyo y su lista «Ciencia ficción», pero solo si no existen. Antes de crear cada cosa la busco. Por eso, si arranco
-  otra vez la aplicación, no se crea nada repetido. Después leo los datos de la base de datos para comprobar que están.
-- Comprobación 10: crea una película de prueba con un director, un género, un papel de Kevin Bacon y un comentario, y la añade a la lista. Muestra los números, borra la película
-  y los vuelve a mostrar. Lo hago en dos transacciones: una para crear todo y otra para borrar. Así las entidades están gestionadas y puedo usar las colecciones que Hibernate carga más tarde (las perezosas).
-  Los números los consulto fuera de las transacciones, para que salgan de la base de datos.
+### Entrega 2 · UT3
+Las reglas de cada página se resuelven en las capas inferiores y no en la vista. Los repositorios aplican el filtrado y la ordenación con métodos derivados o consultas JPQL, sin filtrar listas en Java.
+Por ejemplo, el ranking excluye las películas sin nota y desempata por título, la filmografía se ordena por año y los comentarios van del más reciente al más antiguo.
+Los servicios, con @Transactional(readOnly = true), construyen DTOs ya preparados: el autor de un comentario aparece como «Usuario dado de baja» cuando corresponde, y una película sin nota muestra «Sin nota». 
+Así las plantillas solo muestran datos y nunca reciben entidades, lo que evita LazyInitializationException y no expone datos como la contraseña del usuario.
+
+Las vistas construidas son:
+
+Portada (CU-01): las 10 mejores películas, con cartel, título, año y nota, enlazadas a su ficha.
+Ficha de película (CU-03): datos, géneros, directores enlazados, reparto enlazado con su papel y comentarios, con la marca «editado».
+Fichas de actor y de director (CU-04 y CU-05): sus películas enlazadas y ordenadas por año.
+Lista por su id (CU-12): nombre, descripción, dueño y sus películas.
+
+Páginas que funcionan, con su ruta y lo que muestran. La comprobación se hace en el navegador, con la aplicación arrancada en `http://localhost:8080`.
+
+| Ruta                       | Qué muestra                                                                                                                                                                                                                                      |
+|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `/`                        | Portada (CU-01): las 10 mejores películas con cartel, título, año y nota, enlazadas a su ficha. Excluye las películas sin nota y desempata por título.                                                                                           |
+| `/movies/{id}`             | Ficha de película (CU-03): año, nota o «Sin nota», géneros, directores enlazados, reparto enlazado con su papel (ordenado por apellido) y comentarios del más reciente al más antiguo, con la marca «editado» y el autor «Usuario dado de baja». |
+| `/actors/{id}`             | Ficha de actor (CU-04): sus películas enlazadas, con el año y el papel, ordenadas por año. Ejemplo: `/actors/22591` (Kevin Bacon, 9 películas).                                                                                                  |
+| `/directors/{id}`          | Ficha de director (CU-05): sus películas enlazadas y ordenadas por año. Ejemplo: `/directors/78273` (Quentin Tarantino, 4 películas).                                                                                                            |
+| `/lists/{id}`              | Lista por su id (CU-12): nombre, descripción, dueño y sus películas por título. Ejemplo: `/lists/1` («Ciencia ficción», de `ana`, 6 películas).                                                                                                  |
+| `/movies/buscar?texto=...` | Búsqueda de películas por nombre, ordenadas por título.                                                                                                                                                                                          |
+| `/actors/buscar?texto=...` | Búsqueda de actores por nombre.                                                                                                                                                                                                                  |
+
+Si el id no existe, la aplicación responde con la página de error 404, no con un error 500. Todas las páginas comparten los fragmentos `cabeza`, `cabecera` y `pie`, y el menú enlaza con las vistas.
 
 ## Cómo se prueba
 
-La clase `ComprobacionConsola` se ejecuta sola cada vez que arranco la aplicación, porque lleva `@Component` e implementa `CommandLineRunner`. Lanza las diez comprobaciones una detrás de otra y escribe un título antes de
-cada una, por ejemplo `== 3 · Filmografía de Kevin Bacon ==`. Así puedo comparar lo que sale con el resultado esperado.
-Si algo no se encuentra, el programa lanza un error con un mensaje claro. Ese error se captura para que las demás comprobaciones sigan funcionando.
-
-## Qué filas deben tener las tablas intermedias
-
-Una tabla intermedia tiene una fila por cada enlace entre dos entidades. No guarda datos propios, solo las dos claves. Una pareja de claves no puede repetirse, y ninguna de las dos
-puede ser nula.
-
-| Tabla                | Qué filas debe tener                                                                                                                                                | Columnas                       |
-|----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|
-| `movies_genres`      | Una fila por cada género de cada película. La película 207992 tiene 3 (Action, Sci-Fi, Thriller). Hay 6 filas con el género Sci-Fi, una por película.               | `movie_id`, `genre_id`         |
-| `movies_directors`   | Una fila por cada director de cada película. La película 207992 tiene 2 (Andy y Larry Wachowski). Quentin Tarantino tiene 4.                                        | `movie_id`, `director_id`      |
-| `movie_lists_movies` | Una fila por cada película de cada lista. La lista «Ciencia ficción» tiene 6 filas (7 mientras existe la película de prueba).                                       | `list_id`, `movie_id`          |
-| `roles`              | Una fila por cada actor en cada película, con el nombre del personaje. La película 207992 tiene 36. Kevin Bacon tiene 9 (10 mientras existe la película de prueba). | `actor_id`, `movie_id`, `role` |
-
-`roles` no es solo una tabla intermedia, porque además guarda el nombre del personaje, y por eso tiene su propia entidad (`Role`). Su clave primaria son las dos claves juntas, clave compuesta.
-
-- El resultado de una ejecución completa está guardado en `salida-consola.txt`.
+| Ruta               | Qué muestra                                                                                                                                                                               |
+|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `/`                | Portada (CU-01):10 películas, de Godfather, The (9.0) a Garden State (8.3).Reservoir Dogs (8.3) queda fuera por el desempate, y las dos sin nota no aparecen. Cada una enlaza a su ficha. |
+| `/movies/207992`   | Ficha de película (CU-03): Matrix, The, 1999, 8.5; Action, Sci-Fi y Thriller; Andy y Larry Wachowski, enlazados; 36 papeles, entre ellos Keanu Reeves. Tres comentarios.                  |
+| `/actors/22591`    | Ficha de actor (CU-04):   Kevin Bacon, 9 películas.                                                                                                                                       |
+| `/directors/78273` | Ficha de director (CU-05): Quentin Tarantino, 4 películas.                                                                                                                                |
+| `/lists/1`         | Lista por su id (CU-12): «Ciencia ficción», de `ana`, 6 películas.                                                                                                                        |
+| `/movies/9999`     | Con F12 › Red: 404, 404, 404, 404 y 400, cada uno con su página de error, con la cabecera y el pie de la aplicación.                                                                      |
+| `/actors/9999`     |                                                                                                                                                                                           |
 
 ## Decisiones y limitaciones
 
-- `Role` con una clave compuesta: el diagrama muestra un identificador de tipo entero (Integer), pero la base de datos proporcionada tiene una clave primaria (actor_id, movie_id), por lo que has utilizado @EmbeddedId y @MapsId.
-- Lombok y la recursividad: `@ToString.Exclude` en las colecciones inversas para evitar bucles infinitos.
-- Enums: @Enumerated(EnumType.STRING) por `Gender` and `UserRole`.
-- Para ejecutar: la conección al base de datos imdb_dwes en phpMyAdmin, application.properties con ajustes del usuario (root), sin contraseña, puerto 3306.
-  He puesto los ajustes de spring.jpa.show-sql=false y de spring.jpa.properties.hibernate.format_sql=false. La clase main es ImdbApplication que ejecuta el proyecto.
+- Capas separadas: Los repositorios resuelven el filtrado y la ordenación (métodos derivados y una consulta JPQL), los servicios construyen DTOs y los controladores solo ponen datos en el modelo. Las plantillas nunca reciben entidades.
+- Reglas en la consulta: El ranking excluye las películas sin nota (`RatingIsNotNull`) y desempata por título. La filmografía parte de `Role` y se ordena por el año de la película. Los comentarios van del más reciente al más antiguo.
+- `Role` con `id` propio: Se quitó la clave compuesta (`@EmbeddedId` y `@MapsId`) y la clase `RoleId`. La restricción única es `(actor_id, movie_id, role)`, de modo que un actor puede tener dos papeles distintos en la misma película, pero no repetir el mismo.
+- Nota opcional: `Movie.rating` es `Float`, no `float`, porque algunas películas no tienen nota. La ficha muestra «Sin nota» y la portada y el ranking no las incluyen.
+- Autor resuelto en el servicio: El DTO del comentario lleva el nombre de usuario o «Usuario dado de baja», y un indicador `editado` cuando `updatedAt` no es nulo.
+- Un solo `detail.html` por entidad: con los fragmentos `cabeza`, `cabecera` y `pie` compartidos.
+- Consola retirada:La clase de consola ya no tiene `@Component` (o se ha borrado), porque la comprobación se hace ahora en el navegador.
 
-### 1. Lado propietario en cada relación muchos a muchos
+### 1. Sigue la petición GET /movies/9999 desde el navegador hasta la página que se ve: qué clase y qué método intervienen en cada paso, y quién decide que el código sea 404.
+Cuando el servidor Tomcat recibe  la petición, DispatcherServlet es como el cartero, mira la dirección y busca a quién se la da.
+Se la da a MovieController, al método que tiene @GetMapping("/{id}"). El controlador le pide la película a MovieServiceImpl.findById.
+El servicio le pregunta al repositorio: «¿Tienes la película 9999?». El repositorio dice: «No». El servicio lanza NoEncontradoException.
+Esa excepción decide el 404. Tiene escrito @ResponseStatus(HttpStatus.NOT_FOUND), que quiere decir «esto no existe». Spring busca la página error/404.html y la enseña.
 
-- Movie – Genre: el propietario es `Movie` (tiene `@JoinTable` `movies_genres`). `Genre`usa `mappedBy = "genres"`.
-- Movie – Director: el propietario es `Movie` (tiene `@JoinTable` de los directores).`Director` usa `mappedBy = "directors"`.
-- MovieList – Movie: el propietario es `MovieList` (tiene `@JoinTable` `movie_lists_movies`). `Movie` no tiene nada.
+### 2. ¿Por qué tus controladores reciben DTO y no entidades? ¿Qué pasaría en la ficha de una película si el controlador pusiera en el Model la entidad Movie , con open-in-view=false ?
+Un DTO es una cajita con solo lo que la página necesita. La entidad es la película entera, con todas las cosas. 
+Con open-in-view=false, la conexión con la base de datos se cierra cuando el servicio termina. Si pusiera la entidad Movie en el Model, la página intentaría leer los géneros después.
+Pero ya no hay conexión y se rompe con LazyInitializationException. Con DTO, el servicio lo lee todo antes de cerrar, y la página ya no necesita la base de datos.
 
-Elegí `Movie` porque es la clase central: cuando se crea una película se le dicen sus géneros y sus directores, y los géneros y directores ya existen antes. En
-`MovieList` no había otra opción: la relación solo la conoce `MovieList` (la flecha del diagrama sale de ella), así que tiene que ser la propietaria.
+### 3. ¿Dónde se leen el reparto y los comentarios de una película, y por qué ahí no da LazyInitializationException ?
+Se leen en MovieServiceImpl.findById. Ese método tiene @Transactional(readOnly = true), que es como una puerta que sigue abierta. Mientras la puerta está abierta,
+puedo leer el actor y el autor. Luego los copio a RoleResumen y CommentResumen. Al controlador solo le llegan esas cajitas, y por eso no da LazyInitializationException.
 
-### 2. Por qué Role es una clase
+### 4. . ¿Por qué cada servicio tiene una interfaz y una implementación, y por qué se le pasan los repositorios por el constructor?
+Interfaz: el controlador solo sabe qué hace el servicio, no cómo. Así se puede cambiar el servicio sin tocar el controlador.
+Constructor: así el servicio es con todo lo que necesita. Los campos son final, y no se pueden cambiar después.
 
-Porque guarda un dato propio, el nombre del personaje (`characterName`). Un `@ManyToMany`con `@JoinTable` solo guarda las dos claves y no puede guardar columnas extra. Además la tabla
-`roles` de la base de datos tiene tres columnas (`actor_id`, `movie_id` y `role`) y su clave primaria es la pareja `actor_id` + `movie_id`. Por eso `Role` es una entidad con dos
-`@ManyToOne` (a `Actor` y a `Movie`) y una clave compuesta (`@EmbeddedId` y `@MapsId`). `Actor` y `Movie` tienen un `@OneToMany` hacia `Role`.
+### 5. El comentario 1 de Matrix contiene <b> . ¿Cómo se ve en tu página y por qué? ¿Qué cambiaría con th:utext y qué riesgo tendría si el comentario lo hubiera escrito cualquier usuario?
+En página se ve el texto tal cual, con <b> escrito y sin negrita. Pasa porque th:text convierte < en un símbolo seguro (&lt;), y el navegador lo trata como letras normales.
+Con th:utext, Thymeleaf no lo convierte. El navegador vería <b> como una orden y pondría negrita. El peligro: si un usuario malo escribe un comentario con <script>,
+el navegador de todos lo ejecutaría. Eso se llama XSS. Por eso no se usa th:utext con lo que escribe la gente.
 
-### 3. Por qué MovieList conoce sus películas pero Movie no sabe sus listas
-
-Porque en el diagrama: la relación `contiene` tiene una flecha hacia `Movie`, es decir, es unidireccional. Una lista tiene que saber qué películas contiene, pero una película
-no necesita saber en qué listas está.
-`Movie` ya tiene muchas relaciones y no quiero cargarla más. Si quería saber en qué listas está una película, se puede hacer con una consulta
-desde `MovieListRepository`, sin cambiar el mapeo.
-
-### 4. Cascadas
-Usé cascada en `Movie.comments` porque un comentario no tiene sentido sin su película.
-cascade = CascadeType.ALL: al guardar, actualizar o eliminar una película, se aplica lo mismo a sus comentarios.
-Sin la cascada en `Movie.comments`, la consola tendría que borrar los comentarios a mano (`commentRepository.deleteByMovieId`) antes de `movieRepository.delete`. Si no
-lo hiciera, el `DELETE` de la película fallaría por la clave ajena `comments.movie_id`, porque quedarían filas de `comments` apuntando a una película que ya no existe.
-
-### 5. Cómo evité LazyInitializationException
-- Comprobación 1: el repositorio usa `@EntityGraph`, que carga los géneros y los directores en la misma consulta que la película.
-- Comprobaciones 2 y 3: las consultas de `RoleRepository` también usan `@EntityGraph`para cargar el actor y la película de cada papel.
-- Comprobación 10: el alta y el borrado se hacen dentro de una transacción (`TransactionTemplate`), así la sesión sigue abierta mientras uso las colecciones.
-- Comprobaciones 9 y 10, recuentos: no recorro colecciones. Cuento con consultas del repositorio (`countMovies`).
-- El método `run` no es transaccional a propósito, para que las lecturas vayan de verdad a la base de datos.
-
-### 6. Por qué Integer y Long
-
-Los `id` de `Movie`, `Director`, `Actor` y `Genre` son `Integer` porque el diagrama lo dice y las columnas de la base de datos son `int`. Los números de los datos que tenemos (como
-    207992) caben de sobra. Las claves de `Role` también son `Integer` para que coincidan con las de `Actor` y `Movie`, a las que apuntan.
-Los `id` de `User`, `Comment` y `MovieList` son `Long` porque el diagrama lo dice y son datos que crea la propia aplicación y que pueden crecer sin límite (usuarios, comentarios y listas).
-Un `Long` aguanta muchísimos más registros que un `Integer`. No da problema mezclarlos: en `movie_lists_movies`, `list_id` es `Long` y `movie_id` es `Integer`.
-
-### Limitaciones
-
-- Un actor solo puede tener un papel en cada película, porque la clave primaria de la tabla `roles` es la pareja `actor_id` + `movie_id`. Si un actor hace dos personajes en la misma
-  película, la base de datos no lo permite.
-- Busco actores y directores por nombre y apellido. Si hubiera dos personas con el mismo nombre completo, la búsqueda daría error.
-- La contraseña del usuario `prueba` se guarda en texto plano, porque en esta entrega no hay inicio de sesión ni cifrado.
-- El usuario (root) y la contraseña (sin contraseña) de la base de datos están escritos en `application.properties`.
-- La consola se ejecuta cada vez que arranca la aplicación y los datos de la comprobación 9 (usuario, comentario y lista) se quedan en la base de datos. Si se borran, se vuelven a
-  crear en el siguiente arranque.
-- No hay pruebas automáticas. La consola hace de batería de pruebas.
+### 6. ¿Qué fragmentos tienes y cuál recibe parámetros? Si mañana hay que añadir un enlace Mis listas al menú de todas las páginas, ¿qué ficheros cambias?
+Hay 3 fragmentos, todos en fragmentos.html:
+- cabeza(titulo): este es el único que recibe un parámetro, el título de la página.
+- cabecera: la barra de arriba con el menú.
+- pie: lo de abajo.
+Para añadir «Mis listas» cambio solo un fichero: fragmentos.html. Pon una línea en cabecera: <a th:href="@{/lists}">Mis listas</a>. Todas las páginas usan esa misma cabecera, así que el cambio llega a todas.
 
 ## Uso de IA
+Solo para aclarar algunos conceptos de teoría. Principalmente usé Practica3.1 y Practica4.1.
 
-La he usado para entender las relaciones en `Role` y enumerated, @ToString.Exclude, @EntityGraph,cómo funciona una transacción, escribir el código de `ComprobaciónConsola`.
 
-### Entrega 2 · UT3-4
 
-- Hay 8 entidades: `Actor`, `Comment`, `Director`, `Genre`, `Movie`, `MovieList`, `Role` y `User`.
-- Hay 2 enumerated: `Gender` y `UserRole`.
-- La clase de consola deja de ejecutarse. Quíté @Component. La consola ya no se evalúa: desde ahora se comprueba en el navegador.
-- Usé e importé  imdb_dwes_pruebas.sql porque base de datos no tiene usuarios, comentarios ni listas, y la ficha de una película o la página de una lista no se
-  pueden comprobar vacías.
-- La lógica de cada página está en un servicio, igual que en la Entrega 1.
 

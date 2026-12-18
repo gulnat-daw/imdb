@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${titulo} + ' · IMDB'">Título · IMDB</title>
-    <link rel="stylesheet" th:href="@{/css/imdb.css}" href="../static/css/imdb.css">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}" href="../static/css/estilos.css">
 </head>
 
 <body>
@@ -18,9 +18,11 @@
     <a class="marca" th:href="@{/}">IMDB</a>
     <!--/* Menú de navegación */-->
     <nav>
-        <a th:href="@{/}">Inicio</a>
-        <a th:href="@{/genres}">Géneros</a>
-        <a th:href="@{/actors/buscar}">Buscar actores</a>
+        <a th:href="@{/}">Portada</a>
+        <a th:href="@{/actors/{id}(id=22591)}">Ficha: Actor</a>
+        <a th:href="@{/directors/{id}(id=78273)}">Ficha: Director</a>
+        <a th:href="@{/movies/{id}(id=207992)}">Ficha: Movie</a>
+        <a th:href="@{/lists/{id}(id=1)}">Lista</a>
     </nav>
 </header>
 

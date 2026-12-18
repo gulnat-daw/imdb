@@ -30,6 +30,9 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
     // Comprobación 8: Containing = LIKE '%texto%', IgnoreCase = sin distinguir mayúsculas
     List<Movie> findByNameContainingIgnoreCaseOrderByName(String text);
 
+    //CU-05
+    List<Movie> findByDirectorsIdOrderByYearAscNameAsc(Integer directorId);
+
     @Query("""
     SELECT m FROM Role r JOIN r.movie m
     WHERE r.actor.id = :actorId

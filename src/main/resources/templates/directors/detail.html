@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza(${director.nombre})}">
+    <!--/*@thymesVar id="director" type="org.tpn81954.imdb.dto.DirectorFilmografia"*/-->
+    <meta charset="UTF-8">
+    <title>Director · IMDB</title>
+</head>
+<body>
+<header th:replace="~{fragmentos :: cabecera}">Menú</header>
+<main>
+    <h1 th:text="${director.nombre}">Ridley Scott</h1>
+    <p>Director nº <span th:text="${director.id}">1</span></p>
+
+    <h2>Películas</h2>
+    <p th:if="${#lists.isEmpty(director.movieYears)}">Este director no tiene películas.</p>
+
+    <table th:unless="${#lists.isEmpty(director.movieYears)}">
+        <thead>
+        <tr><th>Año</th><th>Película</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="m : ${director.movieYears}">
+            <td th:text="${m.year}">1979</td>
+            <td>
+                <a th:href="@{/movies/{id}(id=${m.id})}" th:text="${m.titulo}">Alien</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragmentos :: pie}">Pie</footer>
+</body>
+</html>
